@@ -4,6 +4,7 @@ const DEFAULT_RUNTIME_CONFIG = Object.freeze({
     portalTurnstile: false
   }),
   workerBaseUrl: '',
+  checkoutUrl: '',
   turnstile: Object.freeze({
     portalSiteKey: ''
   })
@@ -28,6 +29,14 @@ function coerceWorkerBaseUrl(value) {
   return value.trim();
 }
 
+function coerceCheckoutUrl(value) {
+  if (typeof value !== 'string') {
+    return DEFAULT_RUNTIME_CONFIG.checkoutUrl;
+  }
+
+  return value.trim();
+}
+
 function coerceTurnstile(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) {
     return DEFAULT_RUNTIME_CONFIG.turnstile;
@@ -47,6 +56,7 @@ export function getRuntimeConfig() {
   return Object.freeze({
     featureFlags: coerceFeatureFlags(runtimeConfig.featureFlags),
     workerBaseUrl: coerceWorkerBaseUrl(runtimeConfig.workerBaseUrl),
+    checkoutUrl: coerceCheckoutUrl(runtimeConfig.checkoutUrl),
     turnstile: coerceTurnstile(runtimeConfig.turnstile)
   });
 }

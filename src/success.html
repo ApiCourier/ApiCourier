@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Purchase complete - ApiCourier</title>
+  <meta name="title" content="ApiCourier purchase complete" />
+  <meta name="description" content="Your ApiCourier Pro purchase is complete. Your license key is on its way by email." />
+
+  <!-- No canonical tag: generate-sitemap.js only indexes pages that declare one,
+       and a post-checkout landing page should stay out of search results. -->
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="icon" type="image/png" href="/images/apicourierlogo512.png" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/status.css" />
+</head>
+<body>
+
+  <site-header data-page="success"></site-header>
+
+  <main id="main" class="status-page">
+
+    <section class="page-head page-head-center">
+      <div class="wrap">
+        <p class="eyebrow status-eyebrow status-eyebrow-ok">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          Payment received
+        </p>
+        <h1>You're on Pro</h1>
+        <p class="lede">
+          Thanks for supporting ApiCourier. Your license key is being generated and will arrive by email
+          within a couple of minutes.
+        </p>
+      </div>
+    </section>
+
+    <div class="page-body">
+      <div class="wrap">
+        <div class="status-narrow">
+
+          <section class="status-card" aria-labelledby="next-heading">
+            <h2 id="next-heading">What happens next</h2>
+            <ol class="next-steps">
+              <li>
+                <span class="step-head">Find your license key</span>
+                It comes by email to the address you used at checkout. If it hasn't arrived in a few minutes,
+                check your spam folder.
+              </li>
+              <li>
+                <span class="step-head">Install ApiCourier</span>
+                <a href="/download">Download it</a> for Windows, macOS or Linux if you haven't already.
+              </li>
+              <li>
+                <span class="step-head">Activate Pro</span>
+                In the app, open <strong>Settings &rarr; License</strong>, paste the key into the
+                <strong>License Key</strong> field and choose <strong>Activate License</strong>. Pro unlocks
+                straight away, and the app keeps a signed lease so you can keep working offline.
+              </li>
+            </ol>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="/download">Download ApiCourier</a>
+              <a class="btn btn-ghost" href="https://docs.apicourier.dev/getting-started/installation#activating-a-license">Activation guide</a>
+            </div>
+          </section>
+
+          <section class="status-card" aria-labelledby="billing-heading">
+            <h2 id="billing-heading">Your subscription</h2>
+            <p>
+              Invoices, payment methods and cancellation live in your Stripe billing portal.
+              <a href="/support#billing-management">Get a billing link</a> any time with the email you
+              used at checkout.
+            </p>
+            <p>
+              Your plan also earns a perpetual fallback license: on payment for an annual plan, or after
+              12 consecutive paid months for a monthly one. See the <a href="/license">license terms</a>.
+            </p>
+          </section>
+
+          <section class="status-card" aria-labelledby="help-heading">
+            <h2 id="help-heading">Need help?</h2>
+            <p>
+              If your key doesn't arrive, <a href="/contact">contact support</a> and include the order
+              reference below so we can find your order.
+            </p>
+            <div id="checkout-reference" class="status-ref hidden">
+              <span class="status-ref-label">Order reference</span>
+              <code id="checkout-session-id"></code>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <site-footer data-page="success"></site-footer>
+
+  <script src="/js/components.js" type="module"></script>
+  <script src="/js/success.js" type="module"></script>
+
+</body>
+</html>

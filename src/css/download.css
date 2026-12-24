@@ -1,0 +1,166 @@
+/* Download page. Loaded AFTER main.css and reuses its tokens and components; everything here is
+   specific to /download. Plain CSS: no gradients, glows or glass, red (--accent) for actions only. */
+
+/* ---------- head: copy + primary download beside the app window ---------- */
+.dl-head { padding-bottom: 72px; }
+.dl-head-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 64px;
+  align-items: center;
+}
+.dl-primary { margin-top: 36px; }
+.dl-primary-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.dl-primary-btn { height: 52px; padding: 0 28px; font-size: 16px; }
+.dl-primary-actions .btn-ghost { height: 52px; }
+.dl-primary-file { margin: 12px 0 0; font-family: var(--font-mono); font-size: 12.5px; color: var(--text-3); overflow-wrap: anywhere; }
+.dl-version { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+.dl-version strong { color: var(--text); font-weight: 600; font-family: var(--font-mono); }
+.dl-head-shot img { width: 100%; }
+
+/* ---------- section heads (left-aligned, unlike the home page) ---------- */
+.dl-section { padding-top: 104px; }
+.dl-section-head { margin-bottom: 40px; }
+.dl-section-head .section-sub { margin: 12px 0 0; }
+.dl-h2-sm { font-size: clamp(26px, 2.8vw, 34px); }
+
+/* ---------- platform cards ---------- */
+.dl-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.dl-card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-raised);
+}
+.dl-card.is-detected { border-color: var(--border-strong); background: var(--bg-raised); box-shadow: inset 0 2px 0 var(--accent); }
+.dl-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.dl-os-icon { width: 30px; height: 30px; color: var(--text-2); }
+.dl-detected { margin: 0; color: var(--ok); border-color: rgba(63, 185, 80, 0.5); }
+.dl-card h3 { font-size: 21px; letter-spacing: -0.02em; }
+.dl-spec { margin: 6px 0 0; font-size: 13.5px; color: var(--text-3); }
+.dl-card-desc { margin: 16px 0 0; font-size: 15px; color: var(--text-2); }
+.dl-card-actions { margin-top: auto; padding-top: 24px; }
+.dl-card-btn { width: 100%; }
+.dl-file { margin: 10px 0 0; font-family: var(--font-mono); font-size: 12px; color: var(--text-3); text-align: center; overflow-wrap: anywhere; }
+.dl-alts { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin: 14px 0 0; padding: 14px 0 0; border-top: 1px solid var(--border); font-size: 13.5px; }
+.dl-alts:not(:has(li:not(.hidden))) { display: none; }
+.dl-alts a { color: var(--text); border-bottom: 1px solid var(--border-strong); }
+.dl-alts a:hover { border-color: var(--text-2); }
+.dl-older { margin: 28px 0 0; font-size: 14.5px; color: var(--text-3); }
+
+/* ---------- CLI band: copy beside a terminal ---------- */
+.dl-cli-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 64px;
+  align-items: center;
+}
+.dl-cli-copy > p:not(.eyebrow) { margin: 18px 0 0; color: var(--text-2); font-size: 16.5px; }
+.dl-install {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 14px 14px 20px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+.dl-install code {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  font-size: 15px;
+  color: var(--ok);
+}
+.dl-copy { flex: 0 0 auto; min-width: 76px; font: inherit; font-size: 14px; font-weight: 600; background: transparent; color: var(--text); cursor: pointer; }
+.dl-copy-status { min-height: 20px; margin: 6px 0 6px; font-size: 13px; color: var(--text-3); }
+.dl-cli-code .code-panel { font-size: 13px; }
+
+/* ---------- requirements table ---------- */
+.dl-req { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 14.5px; }
+.dl-req th, .dl-req td { padding: 15px 18px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; color: var(--text-2); font-weight: 400; }
+.dl-req thead th { background: var(--bg-subtle); color: var(--text); font-weight: 600; font-size: 13.5px; }
+.dl-req tbody th { width: 170px; color: var(--text); font-weight: 600; }
+.dl-req td[colspan] { color: var(--text-2); }
+.dl-req tbody tr:last-child > * { border-bottom: 0; }
+.dl-req th + th, .dl-req td { border-left: 1px solid var(--border); }
+.dl-req thead th:last-child, .dl-req tbody td:last-child { background: rgba(255, 255, 255, 0.015); }
+
+/* ---------- verify: a definition list beside its heading ---------- */
+.dl-verify-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  gap: 64px;
+  align-items: start;
+}
+.dl-verify-sub { margin: 14px 0 0; }
+.dl-verify { margin: 0; border-top: 1px solid var(--border); }
+.dl-verify-row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--border); }
+.dl-verify dt { font-weight: 600; color: var(--text); font-size: 15px; }
+.dl-verify dd { margin: 0; color: var(--text-2); font-size: 15px; }
+
+/* ---------- release links: a hairline-joined strip ---------- */
+.dl-links {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: 28px 0 0;
+  padding: 0;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.dl-link { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 20px 22px; background: var(--bg); transition: background-color 120ms ease; }
+.dl-link:hover { background: var(--bg-raised); }
+.dl-link:focus-visible { outline-offset: -2px; }
+.dl-link-name { font-weight: 600; font-size: 15px; color: var(--text); }
+.dl-link-name::after { content: " \2192"; color: var(--text-3); }
+.dl-link-sub { font-size: 13.5px; color: var(--text-3); }
+
+.dl .cta-final { padding-top: 104px; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 1080px) {
+  .dl-cards { grid-template-columns: 1fr; }
+  .dl-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .dl-head-grid, .dl-cli-grid, .dl-verify-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .dl-section, .dl .cta-final { padding-top: 80px; }
+}
+@media (max-width: 560px) {
+  .dl .wrap-wide { padding: 0 16px; }
+  .dl-primary-actions .btn { width: 100%; }
+  .dl-verify-row { grid-template-columns: 1fr; gap: 6px; }
+  .dl-links { grid-template-columns: 1fr; }
+  .dl-card { padding: 22px; }
+  .dl-install { padding-left: 14px; }
+  .dl-install code { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dl-link { transition: none; }
+}
+
+/* Phones: the requirements table becomes one block per requirement, each value labelled. */
+@media (max-width: 560px) {
+  .dl-install code { white-space: normal; overflow-wrap: anywhere; }
+  .dl-req { min-width: 0; }
+  .dl-req thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .dl-req, .dl-req tbody, .dl-req tr, .dl-req th, .dl-req td { display: block; width: auto; }
+  .dl-req tbody tr { padding: 16px 18px; border-bottom: 1px solid var(--border); }
+  .dl-req tbody tr:last-child { border-bottom: 0; }
+  .dl-req tbody th, .dl-req td { padding: 0; border: 0 !important; background: none !important; }
+  .dl-req tbody th { width: auto; margin-bottom: 8px; }
+  .dl-req td { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 4px 0; font-size: 14px; }
+  .dl-req td::before { content: attr(data-label); color: var(--text-3); font-size: 13px; }
+  .dl-req td[data-label="Windows, macOS, Linux"]::before { content: "App"; }
+  .dl-req td > code { justify-self: start; }
+}

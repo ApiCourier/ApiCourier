@@ -1,0 +1,959 @@
+/* ==========================================================================
+   1.0 redesign: home page hero/demo, feature rows, compare, privacy, pricing
+   notes, FAQ, roadmap lanes and changelog. Imported by site.css.
+   ========================================================================== */
+
+.section-eyebrow {
+  margin-bottom: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f87171;
+}
+
+.pro-tag {
+  display: inline-block;
+  margin-left: 0.25rem;
+  border-radius: 0.3rem;
+  background: rgba(230, 57, 70, 0.15);
+  padding: 0.05rem 0.4rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  color: #fca5a5;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+:where(p, li, td, div, summary) > code {
+  border-radius: 0.3rem;
+  background: rgba(30, 41, 59, 0.8);
+  padding: 0.1rem 0.35rem;
+  color: #e2e8f0;
+}
+
+/* ---------- Hero ---------- */
+
+/* "200 OK" gets a compiler-error squiggle: looks fine, is wrong. */
+.hero-ok {
+  color: #34d399;
+  text-decoration: underline wavy #e63946;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.18em;
+  text-decoration-skip-ink: none;
+}
+
+.hero-demo {
+  margin: 0;
+}
+
+.hero-demo-window {
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(2, 6, 23, 0.85);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(230, 57, 70, 0.08);
+}
+
+.hero-demo-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(15, 23, 42, 0.95);
+  padding: 10px 14px;
+}
+
+.hero-demo-title {
+  flex: 1;
+  margin: 0;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.hero-demo-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 9999px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #cbd5e1;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.hero-demo-replay:hover {
+  border-color: rgba(148, 163, 184, 0.7);
+  color: #fff;
+}
+
+.hero-demo-body {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+}
+
+.hero-step {
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(15, 23, 42, 0.7);
+  padding: 12px;
+  transition: opacity 0.45s ease, transform 0.45s ease, border-color 0.45s ease;
+}
+
+.hero-step[data-step="2"] {
+  border-color: rgba(230, 57, 70, 0.45);
+}
+
+.hero-step-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.hero-step-num {
+  display: inline-flex;
+  height: 20px;
+  width: 20px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.18);
+  font-size: 11px;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.hero-method {
+  border-radius: 5px;
+  background: rgba(56, 189, 248, 0.15);
+  padding: 1px 6px;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #7dd3fc;
+}
+
+.hero-method-sql {
+  background: rgba(251, 191, 36, 0.15);
+  color: #fcd34d;
+}
+
+.hero-url {
+  font-family: ui-monospace, monospace;
+  color: #e2e8f0;
+}
+
+.hero-status {
+  margin-left: auto;
+  border-radius: 9999px;
+  padding: 1px 8px;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.hero-status-ok {
+  background: rgba(16, 185, 129, 0.15);
+  color: #6ee7b7;
+}
+
+.hero-status-fail {
+  background: rgba(230, 57, 70, 0.18);
+  color: #fca5a5;
+}
+
+.hero-code {
+  margin: 10px 0 0;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: #0b1020;
+  padding: 10px 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #cbd5e1;
+  white-space: pre;
+}
+
+.hero-code .c { color: #64748b; }
+.hero-code .k { color: #c084fc; }
+.hero-code .t { color: #5eead4; }
+.hero-code .s { color: #fcd34d; }
+.hero-code .n { color: #fb923c; }
+.hero-code .v { color: #f472b6; }
+
+.hero-result {
+  margin: 8px 0 0;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hero-result-ok { color: #6ee7b7; }
+.hero-result-fail { color: #fca5a5; }
+
+.hero-verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid rgba(230, 57, 70, 0.35);
+  background: rgba(230, 57, 70, 0.1);
+  padding: 12px 16px;
+  font-size: 13px;
+  color: #fecaca;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.hero-verdict strong {
+  color: #fff;
+}
+
+.hero-verdict-badge {
+  border-radius: 9999px;
+  background: #e63946;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+
+/* Stage machine driven by index.js: 0 = empty, 1 = step 1, 2 = step 2, 3 = verdict.
+   The markup defaults to stage 3, so without JS the whole story is visible. */
+.hero-demo[data-stage="0"] [data-step],
+.hero-demo[data-stage="1"] [data-step="2"],
+.hero-demo[data-stage="1"] [data-step="3"],
+.hero-demo[data-stage="2"] [data-step="3"] {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* ---------- Proof strip ---------- */
+
+.proof-tile {
+  border-radius: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  background: rgba(15, 23, 42, 0.55);
+  padding: 20px;
+}
+
+.proof-value {
+  font-size: 1.75rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #f8fafc;
+}
+
+.proof-label {
+  margin-top: 4px;
+  font-size: 0.875rem;
+  color: #94a3b8;
+}
+
+/* ---------- Feature rows ---------- */
+
+.feature-row {
+  display: grid;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+@media (min-width: 1024px) {
+  .feature-row {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 4rem;
+  }
+
+  .feature-row-reverse .feature-copy {
+    order: 2;
+  }
+}
+
+.feature-kicker {
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.feature-title {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #f8fafc;
+}
+
+.feature-text {
+  margin-top: 1rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: #cbd5e1;
+}
+
+.feature-list {
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 0.6rem;
+  font-size: 0.9375rem;
+  color: #cbd5e1;
+}
+
+.feature-list li {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.feature-list li::before {
+  content: "";
+  position: absolute;
+  left: 0.25rem;
+  top: 0.6em;
+  height: 0.4rem;
+  width: 0.4rem;
+  border-radius: 9999px;
+  background: #e63946;
+}
+
+.feature-visual {
+  min-width: 0;
+}
+
+.feature-code {
+  margin: 0;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  padding: 18px 20px;
+  font-size: 13px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* Flow diagram */
+.flow-diagram {
+  display: grid;
+}
+
+.flow-node {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  row-gap: 2px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(15, 23, 42, 0.75);
+  padding: 12px 14px;
+}
+
+.flow-node + .flow-node {
+  margin-top: 22px;
+}
+
+.flow-node + .flow-node::before {
+  content: "";
+  position: absolute;
+  left: 32px;
+  top: -23px;
+  height: 22px;
+  width: 2px;
+  background: linear-gradient(#475569, #94a3b8);
+}
+
+.flow-kind {
+  grid-row: span 2;
+  align-self: center;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.flow-kind-http { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; }
+.flow-kind-sql { background: rgba(251, 191, 36, 0.15); color: #fcd34d; }
+
+.flow-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+  color: #e2e8f0;
+}
+
+.flow-note {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* Gateway rules table */
+.gateway-table {
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(15, 23, 42, 0.75);
+  font-size: 13px;
+}
+
+.gateway-row {
+  display: grid;
+  grid-template-columns: 1.3fr 0.6fr 1.3fr;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  padding: 11px 16px;
+}
+
+.gateway-head {
+  border-top: 0;
+  background: rgba(2, 6, 23, 0.6);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.gateway-route {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: ui-monospace, monospace;
+  color: #e2e8f0;
+}
+
+.gateway-detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #94a3b8;
+}
+
+.gw-action {
+  border-radius: 9999px;
+  padding: 2px 9px;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.gw-mock { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; }
+.gw-chaos { background: rgba(249, 115, 22, 0.18); color: #fdba74; }
+.gw-reject { background: rgba(230, 57, 70, 0.18); color: #fca5a5; }
+.gw-record { background: rgba(6, 182, 212, 0.18); color: #67e8f9; }
+.gw-proxy { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+
+@media (max-width: 639px) {
+  .gateway-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .gateway-row > :nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Basics grid */
+.basics-card {
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  background: rgba(15, 23, 42, 0.55);
+  padding: 18px;
+}
+
+.basics-card h3 {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.basics-card p {
+  margin-top: 0.4rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #94a3b8;
+}
+
+/* ---------- Compare table ---------- */
+
+.compare-table th,
+.compare-table td {
+  padding: 14px 18px;
+  text-align: center;
+}
+
+.compare-table thead th {
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(2, 6, 23, 0.6);
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.compare-table thead th:first-child,
+.compare-table tbody th {
+  text-align: left;
+}
+
+.compare-table tbody th {
+  font-weight: 500;
+  color: #cbd5e1;
+}
+
+.compare-table tbody tr + tr {
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.compare-table .compare-us {
+  background: rgba(230, 57, 70, 0.06);
+  color: #f8fafc;
+}
+
+.compare-table thead .compare-us {
+  color: #fecaca;
+}
+
+.compare-table .compare-highlight th {
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.compare-table .yes {
+  font-weight: 700;
+  color: #34d399;
+}
+
+.compare-table .no {
+  color: #475569;
+}
+
+.compare-table .partial {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* ---------- Privacy ---------- */
+
+.privacy-card {
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  background: rgba(2, 6, 23, 0.5);
+  padding: 18px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+.privacy-card-title {
+  margin-bottom: 0.4rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ---------- Pricing notes ---------- */
+
+.pricing-note {
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  background: rgba(15, 23, 42, 0.55);
+  padding: 18px;
+}
+
+.pricing-note h3 {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.pricing-note p {
+  margin-top: 0.4rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #94a3b8;
+}
+
+/* ---------- FAQ ---------- */
+
+.faq-item summary {
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+.faq-item[open] {
+  border-color: rgba(230, 57, 70, 0.35);
+}
+
+/* ---------- Roadmap ---------- */
+
+.shipped-band {
+  border-radius: 20px;
+  padding: 28px;
+}
+
+.shipped-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.shipped-grid {
+  margin-top: 24px;
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .shipped-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .shipped-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.shipped-col ul {
+  margin-top: 12px;
+  display: grid;
+  gap: 8px;
+  font-size: 0.875rem;
+  color: #cbd5e1;
+}
+
+.shipped-col li::before {
+  content: "\2713";
+  margin-right: 8px;
+  font-weight: 700;
+  color: #34d399;
+}
+
+.area-tag {
+  display: inline-block;
+  border-radius: 9999px;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.area-scripting { background: rgba(230, 57, 70, 0.15); color: #fca5a5; }
+.area-sql { background: rgba(251, 191, 36, 0.15); color: #fcd34d; }
+.area-gateway { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; }
+.area-platform { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; }
+.area-team { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
+
+.roadmap-filter {
+  border-radius: 9999px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(15, 23, 42, 0.6);
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #cbd5e1;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.roadmap-filter:hover {
+  border-color: rgba(148, 163, 184, 0.6);
+}
+
+.roadmap-filter[aria-pressed="true"] {
+  border-color: #e63946;
+  background: #e63946;
+  color: #fff;
+}
+
+.roadmap-lanes {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 1024px) {
+  .roadmap-lanes {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+  }
+}
+
+.roadmap-lane {
+  border-radius: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  background: rgba(2, 6, 23, 0.45);
+  padding: 16px;
+}
+
+.roadmap-lane-now {
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.roadmap-lane-head {
+  padding: 4px 4px 14px;
+}
+
+.roadmap-lane-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.roadmap-lane-count {
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.15);
+  padding: 1px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.roadmap-lane-subtitle {
+  margin-top: 2px;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+.roadmap-lane-items {
+  display: grid;
+  gap: 12px;
+}
+
+.roadmap-lane.is-empty .roadmap-lane-items::after {
+  content: "Nothing in this area right now.";
+  padding: 12px 4px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.roadmap-card {
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  background: rgba(15, 23, 42, 0.8);
+  padding: 16px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.roadmap-card:hover {
+  border-color: rgba(230, 57, 70, 0.4);
+  transform: translateY(-2px);
+}
+
+.roadmap-card[hidden] {
+  display: none;
+}
+
+.roadmap-card-title {
+  margin-top: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.roadmap-card-text {
+  margin-top: 6px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #94a3b8;
+}
+
+.roadmap-discuss {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  transition: color 0.15s ease;
+}
+
+.roadmap-discuss:hover {
+  color: #f87171;
+}
+
+.exploring-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.exploring-list li {
+  border-radius: 9999px;
+  border: 1px dashed rgba(148, 163, 184, 0.35);
+  padding: 5px 12px;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+/* ---------- Changelog ---------- */
+
+.release-list {
+  display: grid;
+  gap: 28px;
+}
+
+.release {
+  display: grid;
+  gap: 12px;
+  scroll-margin-top: 96px;
+}
+
+@media (min-width: 768px) {
+  .release {
+    grid-template-columns: 170px 1fr;
+    gap: 28px;
+  }
+}
+
+.release-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (min-width: 768px) {
+  .release-meta {
+    position: sticky;
+    top: 96px;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: start;
+  }
+}
+
+.release-version {
+  font-family: ui-monospace, monospace;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.release-version:hover {
+  color: #f87171;
+}
+
+.release-date {
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+.release-latest {
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.15);
+  padding: 1px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #6ee7b7;
+}
+
+.release-body {
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.release-headline {
+  font-size: 1.375rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.release-summary {
+  margin-top: 6px;
+  color: #cbd5e1;
+}
+
+.release-items {
+  margin-top: 16px;
+  display: grid;
+  gap: 10px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+.release-item {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.release-kind {
+  justify-self: start;
+  border-radius: 6px;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.kind-new { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
+.kind-improved { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; }
+.kind-fixed { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; }
+
+.release-notes-link {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #f87171;
+}
+
+.release-notes-link:hover {
+  color: #fca5a5;
+}
+
+/* ---------- Signup form ---------- */
+
+/* EmailOctopus injects Google reCAPTCHA; its floating badge overflows the viewport.
+   Google allows hiding it when the form shows the reCAPTCHA notice (content/signup.mjs). */
+.grecaptcha-badge {
+  visibility: hidden;
+}
+
+.recaptcha-notice a {
+  text-decoration: underline;
+}
+
+/* ---------- Small-screen overflow guards ---------- */
+
+/* Grid/flex children default to min-width:auto, so a wide <pre> would stretch the
+   whole column past the viewport. Let the code scroll inside its box instead. */
+#hero > *,
+.feature-row > *,
+.flow-node > *,
+.workflow-step-card {
+  min-width: 0;
+}
+
+.workflow-step-terminal {
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+/* Keep the (hidden) reCAPTCHA badge inside the viewport so it can't add a
+   horizontal scrollbar. */
+.grecaptcha-badge {
+  right: 0 !important;
+}

@@ -1,0 +1,125 @@
+/* Support + contact pages. Loaded AFTER main.css and reuses its tokens and components (page-head,
+   card, band, form, field, input, faq). Same rules: plain CSS, no gradients, glows or glass, red
+   (--accent) for actions only. */
+
+:root { --nav-h: 60px; }
+
+/* Anchored sections land below the sticky nav. */
+#billing-management, #help-faq { scroll-margin-top: calc(var(--nav-h) + 24px); }
+
+.page-head .cta-row { justify-content: flex-start; margin-top: 32px; }
+.page-head-center .cta-row { justify-content: center; }
+
+/* Small left-aligned heading above a block, lighter than .section-head. */
+.block-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
+.block-head h2 { font-size: clamp(24px, 2.6vw, 30px); line-height: 1.2; }
+.block-head p { margin: 8px 0 0; color: var(--text-2); font-size: 15.5px; max-width: 560px; }
+
+/* ---------- support: ways to get help ---------- */
+.help-section { padding-top: 72px; }
+.help-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.help-cards > li { display: flex; }
+.help-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 26px 24px 24px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-raised);
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+.help-card:hover { border-color: var(--border-strong); background: #1d2027; }
+.help-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  color: var(--text-2);
+}
+.help-icon svg { width: 18px; height: 18px; }
+.help-card h3 { font-size: 17px; }
+.help-card p { margin: 8px 0 0; color: var(--text-2); font-size: 14.5px; }
+.help-card .help-go {
+  margin-top: auto;
+  padding-top: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.help-card:hover .help-go { color: #fff; }
+.help-best { margin: 10px 0 0; font-size: 12.5px; color: var(--text-3); }
+
+/* ---------- support: billing band ---------- */
+.billing-band { margin-top: 112px; }
+.billing-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 64px; align-items: start; }
+.billing-grid h2 { font-size: clamp(28px, 3.2vw, 38px); }
+.billing-grid .feature-copy > p { margin: 18px 0 0; color: var(--text-2); font-size: 16.5px; }
+/* main.css's `.feature-copy > p` outranks `.eyebrow`; restore the eyebrow and fineprint sizes. */
+.billing-grid .feature-copy > .eyebrow { margin: 0 0 16px; font-size: 13px; color: var(--text-3); }
+.billing-grid .feature-copy > .fineprint { margin-top: 20px; font-size: 14px; color: var(--text-3); }
+.billing-grid .fineprint a { color: var(--text-2); border-bottom: 1px solid var(--border-strong); }
+
+/* A form on a raised panel. */
+.form-card {
+  padding: 32px;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--bg-raised);
+}
+.form-card h2, .form-card h3 { font-size: 19px; letter-spacing: -0.015em; }
+.form-card .form-intro { margin: 6px 0 24px; color: var(--text-2); font-size: 14.5px; }
+.form-card .input { background-color: var(--bg); }
+.form-card .field-hint:empty { display: none; }
+.form-card .btn { width: 100%; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.form-actions { display: grid; gap: 12px; }
+
+/* Field-level errors and form status states. */
+.field-error { margin: 0; font-size: 13px; color: #f0848c; }
+.field-error:empty { display: none; }
+.optional { font-weight: 400; color: var(--text-3); }
+.form-status.is-error { color: #f0848c; }
+.form-status.is-ok { color: var(--ok); }
+.form-status:empty { min-height: 0; }
+
+/* ---------- support: before you write + FAQ ---------- */
+.include-list { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.include-list li { background: var(--bg); padding: 16px 18px; font-size: 14.5px; color: var(--text-2); }
+.include-list strong { display: block; color: var(--text); font-weight: 600; font-size: 14.5px; }
+.help-faq { padding-bottom: 128px; }
+.help-faq .faq-grid { max-width: var(--wrap); }
+#billing-portal-turnstile:empty { display: none; }
+
+/* ---------- contact ---------- */
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); gap: 56px; align-items: start; }
+.contact-aside h2 { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-3); }
+.reach-list { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--border); }
+.reach-list li { padding: 18px 0; border-bottom: 1px solid var(--border); }
+.reach-list a { display: block; }
+.reach-title { display: block; font-weight: 600; font-size: 15px; color: var(--text); }
+.reach-list a:hover .reach-title { color: #fff; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-strong); }
+.reach-desc { display: block; margin-top: 4px; font-size: 14px; color: var(--text-2); }
+.reach-meta { display: block; margin-top: 4px; font-size: 13px; color: var(--text-3); overflow-wrap: anywhere; }
+.contact-aside .callout { margin-top: 24px; font-size: 14px; }
+.contact-aside .callout a { color: var(--text); border-bottom: 1px solid var(--border-strong); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 1080px) {
+  .help-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .help-section { padding-top: 56px; }
+  .billing-band { margin-top: 88px; }
+  .billing-grid, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+  .block-head { display: block; }
+  .help-faq { padding-bottom: 96px; }
+}
+@media (max-width: 560px) {
+  .help-cards, .field-row { grid-template-columns: 1fr; }
+  .form-card { padding: 22px 18px; }
+}

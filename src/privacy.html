@@ -19,125 +19,275 @@
   <meta property="twitter:image" content="https://apicourier.dev/og-image.png" />
 
   <link rel="canonical" href="https://apicourier.dev/privacy" />
-  <link rel="icon" type="image/png" href="images/apicourierlogo512.png" />
-  <link rel="stylesheet" href="css/styles.css">
-  <style>
-    .legal-content ul {
-      list-style: disc;
-      padding-left: 1.25rem;
-    }
-
-    .legal-content li + li {
-      margin-top: 0.5rem;
-    }
-
-    .legal-content table {
-      width: 100%;
-      margin-top: 0.75rem;
-      border-collapse: collapse;
-      font-size: 0.8125rem;
-    }
-
-    .legal-content th,
-    .legal-content td {
-      padding: 0.5rem 0.75rem;
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      text-align: left;
-      vertical-align: top;
-    }
-
-    .legal-content th {
-      background: rgba(15, 23, 42, 0.6);
-      color: #e2e8f0;
-      font-weight: 600;
-    }
-  </style>
+  <link rel="icon" type="image/png" href="/images/apicourierlogo512.png" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/legal.css" />
 </head>
-
-<body class="min-h-screen text-slate-100 antialiased">
+<body>
 
   <site-header data-page="privacy"></site-header>
 
-  <main class="mx-auto flex max-w-5xl flex-col gap-12 px-4 pb-20 pt-12 sm:px-6 lg:px-8 lg:pt-16">
-
-    <section class="text-center max-w-3xl mx-auto space-y-6 pt-8">
-      <div class="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-red-400">
-        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0-1.657 1.343-3 3-3s3 1.343 3 3v1H9v-1c0-1.657 1.343-3 3-3z" />
-        </svg>
-        Privacy Policy
+  <main id="main" class="legal">
+    <section class="page-head">
+      <div class="wrap">
+        <p class="eyebrow">Legal</p>
+        <h1>Privacy Policy</h1>
+        <p class="lede">ApiCourier privacy policy covering the website, desktop application, and related services.</p>
+        <p class="page-meta">Effective date: April 17, 2026. Last updated: December 17, 2026.</p>
       </div>
-
-      <h1 class="text-4xl font-black tracking-tight text-slate-50 sm:text-5xl lg:text-6xl leading-tight">
-        Privacy Policy
-      </h1>
-
-      <p class="max-w-2xl mx-auto text-lg text-slate-300 leading-relaxed">
-        Effective date: April 17, 2026. Last updated: April 17, 2026.
-      </p>
     </section>
 
-    <section class="fade-in-section">
-      <div class="legal-content glass-strong rounded-2xl border border-slate-700/50 p-8 space-y-8 text-sm text-slate-300 leading-relaxed">
-        <div>
-          <h2 class="text-xl font-bold text-slate-50">Who We Are and What This Covers</h2>
-          <p class="mt-2">
+    <div class="page-body">
+      <div class="wrap doc-grid">
+        <nav class="toc" aria-labelledby="toc-title">
+          <h2 id="toc-title">On this page</h2>
+          <ol>
+            <li><a href="#who-we-are-and-what-this-covers">Who We Are and What This Covers</a></li>
+            <li><a href="#information-we-collect">Information We Collect</a></li>
+            <li><a href="#cookies-and-similar-technologies">Cookies and Similar Technologies</a></li>
+            <li><a href="#how-we-use-information">How We Use Information</a></li>
+            <li><a href="#payments-and-tax-processing">Payments and Tax Processing</a></li>
+            <li><a href="#who-we-share-information-with">Who We Share Information With</a></li>
+            <li><a href="#international-transfers">International Transfers</a></li>
+            <li><a href="#data-retention">Data Retention</a></li>
+            <li><a href="#deleting-your-data">Deleting Your Data</a></li>
+            <li><a href="#your-rights-and-choices">Your Rights and Choices</a></li>
+            <li><a href="#lawful-bases-for-processing-eea-uk">Lawful Bases for Processing (EEA/UK)</a></li>
+            <li><a href="#security">Security</a></li>
+            <li><a href="#children-and-minors">Children and Minors</a></li>
+            <li><a href="#changes-to-this-policy">Changes to This Policy</a></li>
+            <li><a href="#contact-us">Contact Us</a></li>
+          </ol>
+        </nav>
+
+        <article class="prose legal-prose">
+        <section>
+          <h2 id="who-we-are-and-what-this-covers">Who We Are and What This Covers</h2>
+          <p>
             This Privacy Policy explains how ApiCourier LLC ("ApiCourier," "we," "us," or "our") collects,
             uses, and protects personal information across two related contexts:
           </p>
-          <ul class="mt-3 list-disc pl-5 space-y-2">
-            <li><strong>The website</strong> at apicourier.dev, including marketing pages, the Insider waitlist, the support form, and any documentation or blog content.</li>
-            <li><strong>The desktop application and CLI</strong> (the "app"), including license activation, update checks, optional telemetry, and optional online features (billing portal, Team infrastructure, hosted mock gateway, Enterprise identity integrations).</li>
+          <ul>
+            <li><strong>The website</strong> at apicourier.dev, including marketing pages, the email signup form, the download page, the checkout form, and the billing-link form on the support page.</li>
+            <li><strong>The desktop application and CLI</strong> (the "app"), including license activation and renewal, the Pro trial, update checks, and diagnostic and usage telemetry.</li>
           </ul>
-          <p class="mt-3">
+          <p>
             Throughout this Policy we refer to both together as the "Services" and call out which context applies.
+            ApiCourier does not have user accounts or a cloud service for your work. If we add online features in the
+            future, we will update this Policy before they ship.
           </p>
-        </div>
+        </section>
 
-        <div class="border-t border-slate-800 pt-6">
-          <h2 class="text-xl font-bold text-slate-50">Information We Collect</h2>
+        <section>
+          <h2 id="information-we-collect">Information We Collect</h2>
 
-          <h3 class="mt-4 font-semibold text-slate-100">When you visit the website</h3>
-          <ul class="mt-3 list-disc pl-5 space-y-2">
-            <li><strong>Request and network data</strong> — IP address, user agent, referring page, timestamps, and general geolocation at country/region level. Processed primarily by Cloudflare as our hosting and edge provider.</li>
-            <li><strong>Anti-abuse signals</strong> — when the support/portal form is enabled, Cloudflare Turnstile may collect behavioral signals and assign a verification token to distinguish humans from bots.</li>
+          <h3>When you visit the website</h3>
+          <ul>
+            <li><strong>Request and network data</strong> — IP address, user agent, referring page, timestamps, and general geolocation at country/region level. Processed by Cloudflare, which hosts the website.</li>
+            <li><strong>Page-view statistics</strong> — we use Cloudflare Web Analytics to count page views. It records the page visited, the referring page, browser and device type, and country. It does not use cookies or local storage and does not track you across sites.</li>
+            <li><strong>Anti-abuse checks</strong> — the checkout form and the billing-link form are protected by Cloudflare Turnstile, which collects browser and behavioral signals to tell people from bots. Turnstile is loaded when you open the checkout form and when you visit the support page.</li>
+            <li><strong>Email signup form</strong> — on pages that show the signup form, the form is loaded from EmailOctopus when the page loads. The EmailOctopus form also loads Google reCAPTCHA (to block spam signups) and Google Fonts, so Google receives your IP address and browser information, and reCAPTCHA may collect device and interaction signals, even if you do not sign up. Google's <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> applies to that processing.</li>
+            <li><strong>Download page</strong> — to show the latest release, your browser requests release information directly from GitHub's API (api.github.com), and installers are downloaded from GitHub. GitHub receives your IP address and browser information for those requests. We do not receive anything from them.</li>
             <li><strong>Cookies and similar technologies</strong> — see "Cookies and Similar Technologies" below.</li>
           </ul>
 
-          <h3 class="mt-4 font-semibold text-slate-100">When you join the Insider waitlist or submit a form</h3>
-          <ul class="mt-3 list-disc pl-5 space-y-2">
-            <li><strong>Email address</strong> (required for the Insider waitlist, processed by EmailOctopus on our behalf).</li>
-            <li><strong>Name and contact details</strong> you voluntarily provide in support or contact forms.</li>
-            <li><strong>Message content</strong> of any support request or feedback you send.</li>
+          <h3>When you join the email list or contact us</h3>
+          <ul>
+            <li><strong>Email address</strong> you enter in the signup form, processed by EmailOctopus on our behalf to send release emails.</li>
+            <li><strong>Your name, email address, and message content</strong> when you email us for support. If you contact us through Discord or GitHub, those platforms' own privacy policies also apply.</li>
+            <li><strong>Bug reports and feature requests from Discord</strong>: when you use the <code>/bug</code> or <code>/feature</code> command in our Discord server, we record what you write, your Discord username, and your Discord user ID in our issue tracker (Microsoft Azure DevOps) so we can follow up with you, and post a short notice naming your username to our team's Slack. Your Discord user ID is also used briefly to rate-limit submissions.</li>
           </ul>
 
-          <h3 class="mt-4 font-semibold text-slate-100">When you create an account or subscribe</h3>
-          <ul class="mt-3 list-disc pl-5 space-y-2">
-            <li><strong>Account information</strong> — name, email address, and password credentials.</li>
-            <li><strong>Billing and subscription data</strong> — processed by Stripe. Stripe collects billing name, billing address, payment method details, and tax information directly. We receive transaction metadata (amount, status, country, tax amount) but not full payment card numbers.</li>
+          <h3>When you buy a license or manage billing</h3>
+          <ul>
+            <li><strong>Checkout</strong> — you enter the email address your license key should be sent to and choose a billing cycle. Our checkout service sends these to Stripe to create a checkout session, and you pay on Stripe's checkout page. Stripe collects your billing name, billing address, payment method details, and tax information directly.</li>
+            <li><strong>License records</strong> — when payment completes, we receive from Stripe your email address, Stripe customer and subscription identifiers, and transaction metadata (amount, status, country, tax amount), but never full payment card numbers. We store your email address encrypted (with a one-way hash of it, used to look up your license), a hash of your license key, your tier, your subscription status, and your Stripe customer and subscription identifiers. Your license key is emailed to you and is not stored in readable form on our servers.</li>
+            <li><strong>Billing portal</strong> — on the support page you can ask for a link to your Stripe billing portal. You enter your billing email; if it matches a customer, we email the link to that address. The link is never shown on the page, and the page always shows the same response so it cannot be used to find out whether someone is a customer. To process and rate-limit these requests we store the email address you entered, a hash of it, and a hash of your IP address, and we delete them after 30 days.</li>
           </ul>
 
-          <h3 class="mt-4 font-semibold text-slate-100">When you use the desktop application</h3>
-          <ul class="mt-3 list-disc pl-5 space-y-2">
-            <li><strong>License validation</strong> — the app periodically contacts our servers to validate your subscription status. This request includes your license identifier, app version, and operating system. It does not include your collections, requests, scripts, or local data.</li>
-            <li><strong>Update checks</strong> — the app may check for available updates and download installers from our distribution endpoints.</li>
-            <li><strong>Crash reports and diagnostics</strong> (if enabled in app settings) — stack traces, app version, OS version, and non-identifying session metadata. You can disable this.</li>
-          </ul>
-          <p class="mt-3">
-            <strong>What stays on your machine.</strong> Your API collections, environments, request/response content,
-            scripts, database connection strings, and any secrets you define as variables are stored locally in your
-            workspace (as YAML files or in OS-level secret storage where available). We do not upload, mirror, or index
-            this content. The only exceptions are optional features you explicitly enable — Team shared environments,
-            hosted mock gateway, or similar — which transmit only the data you choose to share through those features.
+          <h3>When you use the desktop application</h3>
+          <p>
+            The Free tier works without contacting our servers for licensing. The app makes the following network
+            connections.
           </p>
-        </div>
+          <ul>
+            <li>
+              <strong>License activation and renewal</strong> — only if you activate a license key. On activation, the app sends your license key, the app's random device identifier (see "Stored on your device" below), and your platform (for example <code>win-x64</code>), so an activated device can be recognised when you manage your activations. A Pro license is issued on a 14-day lease. When the app starts and the lease is within a few days of expiring, it renews it by sending only the device identifier and a renewal token, so a license in regular use is renewed roughly every 11 to 14 days. If our license server cannot be reached, an active paid license keeps working for up to 14 days after the lease ends.
+            </li>
+            <li>
+              <strong>Pro trial</strong> — only when you choose to start the 30-day trial (it is never started for you). The app sends the random device identifier, the app version, your platform, the release channel, and an install fingerprint. The fingerprint is a salted, one-way hash of an identifier your operating system already assigns to the machine (the Windows MachineGuid, the macOS hardware UUID, or the Linux machine-id). The identifier itself never leaves your device. We use the fingerprint to allow one trial per machine. To stop one network from claiming a large number of trials, we also keep a one-way hash of the address the request came from (for IPv6, of its /64 network) with the trial record for about a day, then clear it. Starting a trial also creates the install and conversion record described under "Data Retention", whether or not telemetry is turned on.
+            </li>
+            <li>
+              <strong>Update checks</strong> — when the app starts and then about once a day while it is running, it asks GitHub's API (api.github.com) for the latest ApiCourier release. The request carries no identifier and does not include your app version; the comparison is done on your device. Updates are downloaded from GitHub. GitHub receives your IP address for these requests. Update checks are not affected by the telemetry settings described below. You can turn off automatic update checks in the app's Settings (Privacy &gt; "Check for updates automatically"); the app then contacts GitHub for updates only when you click "Check for Updates" yourself.
+            </li>
+            <li>
+              <strong>Diagnostics and usage telemetry</strong> — see <a href="#telemetry">"Diagnostics and usage telemetry"</a> below.
+            </li>
+            <li>
+              <strong>Script packages</strong> — if you add NuGet packages to a C# script, the app downloads them from the package feed (nuget.org by default, operated by Microsoft), which receives your IP address and the names of the packages requested.
+            </li>
+            <li>
+              <strong>Services you connect to</strong> — the requests you send, the databases you query, the Git remotes you push to, and the identity providers you sign in to are contacted directly from your device, at your direction. That traffic does not pass through us.
+            </li>
+            <li>
+              <strong>AI assistants you connect</strong> — if you turn on Agent Integration and connect an AI client (for example Claude Desktop or Claude Code) to the app's MCP server, the server runs on your device and returns what the assistant asks for, such as requests, responses, environments, and query results, to that client. The client and its model provider then handle that data under their own terms. The MCP server sends no telemetry to us.
+            </li>
+          </ul>
 
-        <div class="border-t border-slate-800 pt-6">
-          <h2 class="text-xl font-bold text-slate-50">Cookies and Similar Technologies</h2>
-          <p class="mt-2">
-            We use a small number of cookies and similar technologies. We do not use advertising or cross-site tracking cookies.
+          <p>
+            <strong>What stays on your machine.</strong> Your API collections, environments, request and response
+            content (bodies, URLs, and headers), request history, gateway captures, scripts, database connection strings,
+            variable values, and secrets are stored locally in your workspace (as files or in OS-level secret storage
+            where available). None of this is ever transmitted to us: not in telemetry, not in license or trial
+            requests, and not in update checks. We do not upload, mirror, or index this content. It leaves your device
+            only when you send it somewhere yourself, for example to the services and AI assistants described above.
           </p>
-          <table>
+
+          <h3 id="telemetry">Diagnostics and usage telemetry</h3>
+          <p>
+            The app has two kinds of telemetry, collected differently, plus a daily check-in. You control both in
+            the app under <strong>Settings &rarr; Privacy &amp; Diagnostics</strong>, and you choose them during first-run setup.
+          </p>
+          <ul>
+            <li>
+              <strong>Crash, error and performance reports — on by default.</strong> This minimal diagnostic stream helps
+              us find and fix faults and spot performance regressions. It records what went wrong (the type of error and
+              a hashed crash signature, never the stack trace itself: file paths and line numbers are stripped before
+              hashing, and error messages are not sent), which part of the app reported it, how long the app took to
+              start and how long a request or script took to run, whether it failed, and which kind of script it was,
+              your platform and OS version, the app version, build type and release channel, and your license tier. It
+              never includes the addresses you call, the status codes or methods of your requests, or your requests,
+              responses, scripts, or credentials. The reports themselves carry no persistent identifier: they are
+              grouped by a random session ID that is created when the app starts, hashed before it is sent, never
+              reused after a restart, and never saved as a setting. Queued reports awaiting upload hold only its
+              hashed form. Reports from the same session can be linked to each other by that ID; how they relate to
+              the device check-in is explained below. You can turn them off at any time with the "Send crash, error
+              and performance reports" switch.
+            </li>
+            <li>
+              <strong>Usage analytics — off unless you turn them on.</strong> This covers app install, launch, license
+              activation and trial start events, a daily count of which parts of the app you use (for example which
+              features, importers, and editors; counts only, never what is inside them), a daily heartbeat, how long
+              queries and flows took, and the response status code and HTTP method of the requests you send. We collect it
+              only if you turn on the "Send pseudonymous usage data" switch.
+              <br><br>
+              Separately, two things use the app's persistent device identifier whether or not that switch is on. When
+              crash reporting is on (the default), the app checks in with our telemetry service, sending the device
+              identifier, app version and release channel (see "Device check-in" below), and we keep a record of when
+              that device was first seen and on which version and release channel. And activating a license or
+              starting a trial sends the device identifier to our license server, which keeps a record of the
+              activation; this is needed for licensing to work. Turning off crash reporting (and usage analytics)
+              stops the check-in; license and trial checks cannot be turned off.
+            </li>
+            <li>
+              <strong>Device check-in.</strong> While either kind of reporting is on, the app checks in with our
+              telemetry service at most about once every 24 hours while the app is running (at startup, if it has not
+              checked in during the previous 24 hours, and then once a day while it stays open), to record that
+              this install is still in use and to obtain the token used to upload reports. The check-in sends the
+              random device identifier, the app version, and the release channel. It does not send your license key: if this device has an activated license, our server finds that license from its own activation record and stores a hash of the key with the check-in record. It sends no diagnostic or usage data. It stops
+              entirely when both switches are off.
+            </li>
+          </ul>
+          <p>
+            <strong>The check-in and the diagnostic reports are kept apart.</strong> Crash, error and performance
+            reports carry no device identifier and are stored without one. The check-in is a separate call whose only
+            job is to record that the install is in use. The token obtained at check-in is used to authenticate
+            uploads so that our ingest service can apply per-install rate limits. The token names this install's device
+            identifier and, on licensed installs, also carries the hash of your license key, so every upload, crash
+            reports included, identifies the install to our ingest service while it is being received. Neither is
+            stored with the reports, because our ingest service removes the token before reports are stored (the
+            device identifier is logged only if an install exceeds the rate limit). We do not join check-ins to
+            diagnostic reports.
+          </p>
+          <p>
+            <strong>Kept apart is not the same as impossible to link.</strong> Check-ins and reports from the same
+            install reach our servers from the same network address at related times, and our server logs record each
+            check-in with its device identifier and time. Someone with access to those logs could in principle match
+            a report to an install by timing. We do not do this, and nothing in our systems does it automatically.
+          </p>
+          <p>
+            <strong>This data is pseudonymous, not anonymous.</strong> Crash, error and performance reports are tied
+            only to a random session identifier. Usage analytics and check-ins are tied to a random device identifier
+            generated on your device, which is not derived from your hardware, username, or any other characteristic
+            of your machine. On licensed installs, check-ins can be linked to your license and, through it, to the
+            email address you bought it with. Telemetry is limited to a fixed list of named fields; anything else is
+            dropped before upload, and fields that look like tokens, passwords, keys, or cookies are redacted. The app uploads at most 2,000 telemetry events and 5 MB per device per UTC day;
+            anything over that cap is held for the next day or dropped. As with
+            any internet connection, our servers see the IP address a request comes from; we do not store it with
+            telemetry, check-in, or license records.
+          </p>
+          <p>
+            <strong>Turning it off.</strong> Turning off both switches in Settings &rarr; Privacy &amp; Diagnostics stops
+            all telemetry uploads and the device check-in, and discards reports already queued for upload. Nothing is
+            uploaded and no check-in happens until you have finished first-run setup; if you skip setup, crash, error
+            and performance reports stay on and usage analytics stay off. For headless, scripted, or CI use, setting
+            the environment variable <code>APICOURIER_TELEMETRY_DISABLED=1</code> does the same regardless of settings;
+            the CLI sets it automatically when it detects a CI environment, and the MCP server always runs with it set.
+            Neither affects license activation and renewal, starting a trial, or update checks, which are described
+            above.
+          </p>
+
+          <h3>Stored on your device by the app</h3>
+          <p>
+            The app stores the following in its application data folder (<code>%LOCALAPPDATA%\ApiCourier</code> on
+            Windows, and the equivalent per-user application data folder on macOS and Linux):
+          </p>
+          <div class="table-scroll"><table>
+            <thead>
+              <tr>
+                <th>Stored item</th>
+                <th>Purpose</th>
+                <th>Type</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>device.id</code></td>
+                <td>A random identifier created on first run. Used for license activation and the Pro trial and, while telemetry is on, for the device check-in and usage analytics.</td>
+                <td>Strictly necessary for licensing and trials; used for the check-in and analytics only while those are on</td>
+              </tr>
+              <tr>
+                <td><code>telemetry_token.json</code></td>
+                <td>Holds the telemetry upload token and the time of the last check-in, so a restart does not check in again.</td>
+                <td>Functional (telemetry)</td>
+              </tr>
+              <tr>
+                <td><code>telemetry.key</code></td>
+                <td>A random local key used to hash identifiers, such as the session ID, before they are sent.</td>
+                <td>Functional (telemetry)</td>
+              </tr>
+              <tr>
+                <td><code>telemetry_queue.json</code></td>
+                <td>Holds reports until they can be uploaded. Nothing in it is uploaded while the matching switch is off, and turning a switch off removes that kind of report from it.</td>
+                <td>Functional (telemetry)</td>
+              </tr>
+              <tr>
+                <td><code>telemetry_upload_budget.json</code></td>
+                <td>Today's date and how many telemetry events and bytes were uploaded, to enforce the daily cap.</td>
+                <td>Functional (telemetry)</td>
+              </tr>
+              <tr>
+                <td>Local log files</td>
+                <td>On-device startup diagnostics, kept in the <code>Logs</code> folder (<code>startup.log</code>, or <code>photino-host.log</code> on Linux; on Mac also <code>apicourier-startup-crash.log</code> and <code>apicourier-titlebar-debug.log</code> in your home folder). They record startup steps and, when something fails, only the error's type and a short fingerprint, never the error message. Each file is limited to 1 MB; when it fills up it is renamed with a <code>.1</code> suffix, replacing the previous one, so each log uses at most about 2 MB. Never uploaded; you can delete them at any time.</td>
+                <td>Functional</td>
+              </tr>
+              <tr>
+                <td>Settings and license data</td>
+                <td>Your preferences (including the telemetry switches), your license key, and the signed license or trial token and renewal token.</td>
+                <td>Strictly necessary</td>
+              </tr>
+            </tbody>
+          </table></div>
+        </section>
+
+        <section>
+          <h2 id="cookies-and-similar-technologies">Cookies and Similar Technologies</h2>
+          <p>
+            The website uses a small number of cookies and similar technologies, all set by the providers below. We
+            do not use advertising or cross-site tracking cookies, and the website itself does not store anything in
+            your browser's local storage.
+          </p>
+          <div class="table-scroll"><table>
             <thead>
               <tr>
                 <th>Provider</th>
@@ -148,62 +298,72 @@
             <tbody>
               <tr>
                 <td>Cloudflare</td>
-                <td>Infrastructure, bot management, performance (e.g., <code>__cf_bm</code>, <code>cf_clearance</code>)</td>
+                <td>Hosting, security, and bot management (e.g., <code>__cf_bm</code>, <code>cf_clearance</code>)</td>
                 <td>Strictly necessary</td>
+              </tr>
+              <tr>
+                <td>Cloudflare Web Analytics</td>
+                <td>Counting page views. Uses no cookies or local storage.</td>
+                <td>Analytics (cookieless)</td>
               </tr>
               <tr>
                 <td>Cloudflare Turnstile</td>
-                <td>Anti-bot verification on the support/portal form (only when enabled)</td>
+                <td>Anti-bot verification on the checkout form and the billing-link form</td>
                 <td>Strictly necessary</td>
               </tr>
               <tr>
-                <td>EmailOctopus</td>
-                <td>Session handling for the Insider waitlist form</td>
-                <td>Strictly necessary</td>
+                <td>EmailOctopus and Google reCAPTCHA</td>
+                <td>Loading the email signup form and protecting it from spam signups (e.g., <code>_GRECAPTCHA</code>)</td>
+                <td>Strictly necessary for the signup form</td>
               </tr>
               <tr>
-                <td>Site preferences</td>
-                <td>Local storage for theme and UI preferences set by you</td>
-                <td>Functional</td>
+                <td>Stripe</td>
+                <td>Payment and fraud prevention on Stripe's own checkout and billing portal pages</td>
+                <td>Strictly necessary</td>
               </tr>
             </tbody>
-          </table>
-          <p class="mt-3">
+          </table></div>
+          <p>
             You can block or delete cookies through your browser settings. Blocking strictly necessary cookies may
-            prevent certain forms or anti-abuse checks from working correctly.
+            prevent certain forms or anti-abuse checks from working correctly. For what the desktop app stores on your
+            device, see "Stored on your device by the app" above.
           </p>
-        </div>
+        </section>
 
-        <div class="border-t border-slate-800 pt-6">
-          <h2 class="text-xl font-bold text-slate-50">How We Use Information</h2>
-          <ul class="mt-3 list-disc pl-5 space-y-2">
+        <section>
+          <h2 id="how-we-use-information">How We Use Information</h2>
+          <ul>
             <li>Provide, maintain, and improve the Services.</li>
+            <li>Issue, activate, and renew licenses, and enforce one Pro trial per machine.</li>
+            <li>Find and fix crashes, errors, and performance problems.</li>
+            <li>Count how many installs are in use and how many trials and free installs become paid licenses.</li>
+            <li>Understand which features are used, if you have turned on usage analytics.</li>
             <li>Process purchases, subscriptions, taxes, and billing support requests.</li>
-            <li>Send Insider waitlist updates and transactional emails related to your account (such as receipts or security notices).</li>
-            <li>Respond to support inquiries and communicate product updates you have subscribed to.</li>
+            <li>Send release emails you signed up for, and transactional emails such as your license key and billing links.</li>
+            <li>Respond to support inquiries.</li>
             <li>Protect the Services and users against fraud, abuse, and security threats.</li>
             <li>Comply with legal obligations and enforce our agreements.</li>
           </ul>
-        </div>
+        </section>
 
-        <div class="border-t border-slate-800 pt-6">
-          <h2 class="text-xl font-bold text-slate-50">Payments and Tax Processing</h2>
-          <p class="mt-2">
-            Payments are processed by Stripe. Stripe may collect billing name, billing address, and payment method
-            details directly to complete transactions and calculate and apply sales tax, VAT, GST, or similar taxes
+        <section>
+          <h2 id="payments-and-tax-processing">Payments and Tax Processing</h2>
+          <p>
+            Payments are processed by Stripe. Stripe collects billing name, billing address, and payment method
+            details directly to complete transactions and to calculate and apply sales tax, VAT, GST, or similar taxes
             where required. We receive transaction metadata (for example, amount, status, country, and tax amounts),
-            not full payment card numbers. For details about Stripe's processing practices, see Stripe's privacy
-            notice.
+            not full payment card numbers. Cancellations and billing changes are handled in Stripe's billing portal.
+            For details about Stripe's processing practices, see Stripe's privacy notice.
           </p>
-        </div>
+        </section>
 
-        <div class="border-t border-slate-800 pt-6">
-          <h2 class="text-xl font-bold text-slate-50">Who We Share Information With</h2>
-          <p class="mt-2">
+        <section>
+          <h2 id="who-we-share-information-with">Who We Share Information With</h2>
+          <p>
             We do not sell your personal information. We share limited information only as needed to operate the
             Services, including with the following processors:
           </p>
-          <table>
+          <div class="table-scroll"><table>
             <thead>
               <tr>
                 <th>Processor</th>
@@ -214,35 +374,52 @@
             <tbody>
               <tr>
                 <td>Cloudflare</td>
-                <td>Hosting, edge delivery, bot management, Turnstile anti-abuse</td>
+                <td>Website hosting, edge delivery and network for our license and telemetry services, Web Analytics, bot management, Turnstile anti-abuse</td>
                 <td>Request metadata, IP address, user agent, behavioral signals</td>
               </tr>
               <tr>
                 <td>Stripe</td>
-                <td>Payment processing and tax calculation</td>
-                <td>Billing name/address, payment method, transaction data, tax info</td>
+                <td>Checkout, subscriptions, billing portal, and tax calculation</td>
+                <td>Email address, billing name/address, payment method, transaction data, tax info</td>
               </tr>
               <tr>
                 <td>EmailOctopus</td>
-                <td>Insider waitlist and transactional email delivery</td>
+                <td>Email signup form and release emails</td>
                 <td>Email address, list membership status</td>
               </tr>
               <tr>
-                <td>Git / code hosting providers</td>
-                <td>Only if you explicitly use Git features to push your workspace</td>
-                <td>Whatever you choose to commit, at your direction</td>
+                <td>Resend</td>
+                <td>Transactional email (license keys, billing-portal links)</td>
+                <td>Email address and message content</td>
+              </tr>
+              <tr>
+                <td>Slack</td>
+                <td>Internal notifications to our team about purchases, renewals, refunds, and service health</td>
+                <td>Masked purchaser email address (first letter and domain), license identifier, plan, and amount; Discord username for bug reports and feature requests</td>
+              </tr>
+              <tr>
+                <td>Microsoft (Azure DevOps)</td>
+                <td>Issue tracking for bug reports and feature requests submitted through Discord</td>
+                <td>Discord username and user ID, and the text of the report</td>
               </tr>
             </tbody>
-          </table>
-          <p class="mt-3">
+          </table></div>
+          <p>
+            Some requests go directly from your browser or device to other companies, which handle that data under
+            their own privacy policies: GitHub (release information and downloads on the website and in the app),
+            Google (reCAPTCHA and Google Fonts loaded by the signup form), and the NuGet package feed if you add
+            packages to C# scripts. If you use the app's Git features, what you push goes to the Git host you choose,
+            at your direction.
+          </p>
+          <p>
             We may also disclose information to professional advisors and to authorities when required by law, or in
             connection with a merger, acquisition, or sale of assets (in which case we will provide notice).
           </p>
-        </div>
+        </section>
 
-        <div class="border-t border-slate-800 pt-6">
-          <h2 class="text-xl font-bold text-slate-50">International Transfers</h2>
-          <p class="mt-2">
+        <section>
+          <h2 id="international-transfers">International Transfers</h2>
+          <p>
             ApiCourier LLC is based in the United States, and our processors operate globally. If you access the
             Services from outside the United States, your information will be transferred to and processed in the
             United States and other countries where we or our processors operate. For transfers from the European
@@ -250,121 +427,136 @@
             including the Standard Contractual Clauses published by the European Commission and equivalent UK/Swiss
             mechanisms.
           </p>
-        </div>
+        </section>
 
-        <div class="border-t border-slate-800 pt-6">
-          <h2 class="text-xl font-bold text-slate-50">Data Retention</h2>
-          <p class="mt-2">
+        <section>
+          <h2 id="data-retention">Data Retention</h2>
+          <p>
             We retain personal information only as long as needed for the purposes described in this Policy, including
-            to meet contractual, legal, accounting, and security requirements. Illustrative retention periods:
+            to meet contractual, legal, accounting, and security requirements. Retention periods:
           </p>
-          <ul class="mt-3 list-disc pl-5 space-y-2">
-            <li><strong>Account data</strong> — retained for the life of your account. On account closure, retained for up to 90 days to support recovery, then deleted or anonymized except where longer retention is required by law.</li>
+          <ul>
+            <li><strong>License records</strong> (encrypted email, license key hash, tier, subscription status, and activated devices with their platform and the dates each was first and last seen) — retained while your license exists, including any perpetual fallback license you have earned, because we need them to honor it. You can ask us to remove an activated device at any time.</li>
             <li><strong>Billing records</strong> — retained for up to 7 years to meet accounting and tax obligations.</li>
-            <li><strong>Server and request logs</strong> — typically 30–90 days, as configured at the infrastructure provider level (primarily Cloudflare).</li>
-            <li><strong>Support communications</strong> — retained for up to 2 years after the ticket is closed, for product improvement and recurrence analysis.</li>
-            <li><strong>Waitlist email</strong> — retained until you unsubscribe or we close the waitlist, whichever is sooner.</li>
-            <li><strong>Crash reports / diagnostics</strong> — retained for up to 180 days if enabled.</li>
+            <li><strong>Trial records</strong> (device identifier, install fingerprint hash, trial dates, platform, app version, release channel, and for about a day a one-way hash of the requesting network address) — retained to enforce one trial per machine. Deleted on request, except as described under "Deleting Your Data."</li>
+            <li><strong>Crash, error and performance reports and usage analytics</strong> — retained for up to 30 days on our servers.</li>
+            <li><strong>Device check-in records</strong> (device identifier, app version, release channel, license key hash, and the date we last saw the install) — kept while the install is in use, and deleted within 120 days after we stop seeing it (marked deleted after 90 days of inactivity and removed completely 30 days later), or sooner on request.</li>
+            <li><strong>Install and conversion records</strong> — a minimal record (random device identifier, install date, initial tier and app version, release channel, and whether and when a license was purchased, with a hash of its key) is retained for as long as we operate the product, to measure how many evaluations become purchases. It contains no name, email, or usage detail, and is deleted on request.</li>
+            <li><strong>License and telemetry server logs</strong> — up to 30 days. Infrastructure logs at Cloudflare are retained as configured by Cloudflare.</li>
+            <li><strong>Support communications</strong> — retained for up to 2 years after the conversation ends, for product improvement and recurrence analysis.</li>
+            <li><strong>Bug reports and feature requests from Discord</strong> — retained for up to 2 years after the issue is closed; ask us and we will remove your username and user ID sooner.</li>
+            <li><strong>Billing-portal link requests</strong> — the email address you entered and the hashes stored with it are deleted after 30 days.</li>
+            <li><strong>Email list</strong> — retained until you unsubscribe or we close the list, whichever is sooner.</li>
           </ul>
-        </div>
+        </section>
 
-        <div class="border-t border-slate-800 pt-6">
-          <h2 class="text-xl font-bold text-slate-50">Account Closure and Deletion</h2>
-          <p class="mt-2">
-            You can close your account at any time by contacting us at
-            <a class="text-apired hover:text-red-400 transition-colors" href="mailto:privacy@apicourier.dev">privacy@apicourier.dev</a>.
-            On closure, we will delete or anonymize personal information associated with your account within 90 days,
-            except for records we are required to retain by law (for example, tax records).
+        <section>
+          <h2 id="deleting-your-data">Deleting Your Data</h2>
+          <p>
+            To have your data deleted, contact us at
+            <a href="mailto:privacy@apicourier.dev">privacy@apicourier.dev</a>.
+            For app data, include the device identifier from the <code>device.id</code> file described above (and,
+            for a licensed install, your license key, so we can confirm the request is yours). For an install, you can
+            also use <strong>Delete my data</strong> in the app under Settings &rarr; Privacy &amp; Diagnostics, which
+            does the same as the first item below without contacting us.
           </p>
-        </div>
+          <ul>
+            <li>For an install, we delete its install and conversion record and its trial record immediately, and its device check-in record within 30 days. Crash, error and performance reports are not stored with your device identifier, so we cannot find them by it; they expire under the 30-day period above.</li>
+            <li>We keep one record after erasure: the one-way install fingerprint hash, with no dates, tier, or other data attached. It is kept only to prevent the same machine from starting unlimited trials by repeatedly requesting deletion.</li>
+            <li>For a license, we will delete or anonymize the personal information associated with it within 90 days, except for records we are required to retain by law (for example, tax records).</li>
+          </ul>
+        </section>
 
-        <div class="border-t border-slate-800 pt-6">
-          <h2 class="text-xl font-bold text-slate-50">Your Rights and Choices</h2>
-          <p class="mt-2">
+        <section>
+          <h2 id="your-rights-and-choices">Your Rights and Choices</h2>
+          <p>
             Depending on your location, you may have rights to access, correct, delete, restrict, or object to certain
             processing of your personal information. You may also have the right to data portability and to withdraw
-            consent where processing is based on consent.
+            consent where processing is based on consent. You can turn app telemetry on or off at any time in
+            Settings &rarr; Privacy &amp; Diagnostics.
           </p>
 
-          <h3 class="mt-4 font-semibold text-slate-100">California (CCPA/CPRA)</h3>
-          <p class="mt-2">
+          <h3>California (CCPA/CPRA)</h3>
+          <p>
             If you are a California resident, you have the right to know what personal information we collect, to
             request deletion, to correct inaccurate information, to opt out of "selling" or "sharing" (we do not do
             either), and to limit the use of sensitive personal information. We do not use sensitive personal
             information for purposes that would trigger the right to limit. To exercise your rights, contact us at
-            <a class="text-apired hover:text-red-400 transition-colors" href="mailto:privacy@apicourier.dev">privacy@apicourier.dev</a>.
+            <a href="mailto:privacy@apicourier.dev">privacy@apicourier.dev</a>.
             You may also designate an authorized agent to make a request on your behalf.
           </p>
 
-          <h3 class="mt-4 font-semibold text-slate-100">European Economic Area, United Kingdom, and Switzerland (GDPR / UK GDPR / FADP)</h3>
-          <p class="mt-2">
+          <h3>European Economic Area, United Kingdom, and Switzerland (GDPR / UK GDPR / FADP)</h3>
+          <p>
             If you are in the EEA, UK, or Switzerland, you have the rights described above, plus the right to lodge a
             complaint with your local data protection authority. See "Lawful Bases for Processing" below for the legal
             grounds we rely on for each category of processing.
           </p>
 
-          <p class="mt-3">
+          <p>
             To make any request, contact us at
-            <a class="text-apired hover:text-red-400 transition-colors" href="mailto:privacy@apicourier.dev">privacy@apicourier.dev</a>.
+            <a href="mailto:privacy@apicourier.dev">privacy@apicourier.dev</a>.
             We may verify your identity before completing a request.
           </p>
-        </div>
+        </section>
 
-        <div class="border-t border-slate-800 pt-6">
-          <h2 class="text-xl font-bold text-slate-50">Lawful Bases for Processing (EEA/UK)</h2>
-          <ul class="mt-3 list-disc pl-5 space-y-2">
-            <li><strong>Contract</strong> — to provide the Services, manage your account, and process payments.</li>
-            <li><strong>Legitimate interests</strong> — to operate and improve the Services, prevent abuse, and secure our infrastructure, balanced against your rights.</li>
-            <li><strong>Consent</strong> — for the Insider waitlist and any optional marketing communications. You can withdraw consent at any time.</li>
+        <section>
+          <h2 id="lawful-bases-for-processing-eea-uk">Lawful Bases for Processing (EEA/UK)</h2>
+          <ul>
+            <li><strong>Contract</strong> — to sell, issue, activate, and renew licenses, to provide the Pro trial you request, and to process payments.</li>
+            <li><strong>Legitimate interests</strong> — to operate and improve the Services, including crash, error and performance reports, the device check-in, and install and conversion measurement; to prevent trial abuse and other fraud; and to secure our infrastructure, balanced against your rights. You can object to telemetry at any time by turning it off in the app.</li>
+            <li><strong>Consent</strong> — for usage analytics in the app, the email list, and any optional marketing communications. You can withdraw consent at any time.</li>
             <li><strong>Legal obligation</strong> — to comply with tax, accounting, and other applicable laws.</li>
           </ul>
-        </div>
+        </section>
 
-        <div class="border-t border-slate-800 pt-6">
-          <h2 class="text-xl font-bold text-slate-50">Security</h2>
-          <p class="mt-2">
+        <section>
+          <h2 id="security">Security</h2>
+          <p>
             We use commercially reasonable technical and organizational safeguards to protect personal information,
             including encryption in transit, access controls, and hardened infrastructure. No method of transmission
             or storage is completely secure, and we cannot guarantee absolute security.
           </p>
-        </div>
+        </section>
 
-        <div class="border-t border-slate-800 pt-6">
-          <h2 class="text-xl font-bold text-slate-50">Children and Minors</h2>
-          <p class="mt-2">
+        <section>
+          <h2 id="children-and-minors">Children and Minors</h2>
+          <p>
             The Services are not directed to children. We do not knowingly collect personal information from anyone
             under 16, or under the minimum age required in your jurisdiction if that age is higher. If you believe a
             minor has provided us with personal information, contact us and we will take appropriate steps to remove it.
           </p>
-        </div>
+        </section>
 
-        <div class="border-t border-slate-800 pt-6">
-          <h2 class="text-xl font-bold text-slate-50">Changes to This Policy</h2>
-          <p class="mt-2">
+        <section>
+          <h2 id="changes-to-this-policy">Changes to This Policy</h2>
+          <p>
             We may update this Privacy Policy from time to time. If we make material changes, we will update the
             "Last updated" date and provide additional notice where required.
           </p>
-        </div>
+        </section>
 
-        <div class="border-t border-slate-800 pt-6">
-          <h2 class="text-xl font-bold text-slate-50">Contact Us</h2>
-          <p class="mt-2">
+        <section>
+          <h2 id="contact-us">Contact Us</h2>
+          <p>
             ApiCourier LLC<br>
             Registered office: 502 W 7th ST, STE 100, Erie, PA 16502, USA<br>
             Principal place of business: Montgomery County, Pennsylvania, USA<br>
-            Privacy contact: <a class="text-apired hover:text-red-400 transition-colors" href="mailto:privacy@apicourier.dev">privacy@apicourier.dev</a><br>
-            Legal contact: <a class="text-apired hover:text-red-400 transition-colors" href="mailto:legal@apicourier.dev">legal@apicourier.dev</a><br>
-            General support: <a class="text-apired hover:text-red-400 transition-colors" href="/contact">Contact ApiCourier</a>
+            Privacy contact: <a href="mailto:privacy@apicourier.dev">privacy@apicourier.dev</a><br>
+            Legal contact: <a href="mailto:legal@apicourier.dev">legal@apicourier.dev</a><br>
+            General support: <a href="/contact">Contact ApiCourier</a>
           </p>
-        </div>
+        </section>
+        </article>
       </div>
-    </section>
+    </div>
 
   </main>
 
   <site-footer data-page="privacy"></site-footer>
 
-  <script src="js/components.js" type="module"></script>
+  <script src="/js/components.js" type="module"></script>
+  <script src="/js/toc.js" defer></script>
 
 </body>
 </html>

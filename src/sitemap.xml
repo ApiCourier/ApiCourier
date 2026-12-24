@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://apicourier.dev/</loc>
-    <lastmod>2026-04-18</lastmod>
+    <lastmod>2026-06-06</lastmod>
   </url>
   <url>
     <loc>https://apicourier.dev/changelog</loc>
@@ -10,11 +10,11 @@
   </url>
   <url>
     <loc>https://apicourier.dev/contact</loc>
-    <lastmod>2026-03-16</lastmod>
+    <lastmod>2026-04-18</lastmod>
   </url>
   <url>
     <loc>https://apicourier.dev/download</loc>
-    <lastmod>2026-05-04</lastmod>
+    <lastmod>2026-09-26</lastmod>
   </url>
   <url>
     <loc>https://apicourier.dev/license</loc>
@@ -38,6 +38,6 @@
   </url>
   <url>
     <loc>https://apicourier.dev/third-party-notices</loc>
-    <lastmod>2026-03-16</lastmod>
+    <lastmod>2026-04-18</lastmod>
   </url>
 </urlset>

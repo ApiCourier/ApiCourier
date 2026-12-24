@@ -12,6 +12,9 @@ export async function onRequest(context) {
 		workerBaseUrl: typeof env.APICOURIER_WORKER_BASE_URL === "string"
 			? env.APICOURIER_WORKER_BASE_URL.trim()
 			: "",
+		checkoutUrl: typeof env.APICOURIER_CHECKOUT_URL === "string"
+			? env.APICOURIER_CHECKOUT_URL.trim()
+			: "",
 		featureFlags: {
 			stripeCheckout: env.APICOURIER_FEATURE_STRIPE_CHECKOUT === "true",
 			portalTurnstile: env.APICOURIER_FEATURE_PORTAL_TURNSTILE === "true"

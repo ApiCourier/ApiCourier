@@ -4,26 +4,26 @@
 
 # ApiCourier
 
-### The API client that speaks C# - and tests your database.
+### 200 OK is lying to you.
 
-**NuGet-powered C# scripting, first-class SQL queries, and a smart mock gateway.**
-Git-native, offline-first, and built for .NET teams - useful for anyone tired of `200 OK` lying to them.
+**The API client for .NET teams that checks what your API actually did.**
+Script in C#, query the database in the same flow, and mock or break any dependency. Everything is stored as YAML in your repo.
 
 <br />
 
 [![Website](https://img.shields.io/badge/Website-apicourier.dev-E11D2A?style=for-the-badge)](https://apicourier.dev)
-[![Download](https://img.shields.io/badge/Download-Windows%20%7C%20macOS%20(beta)-2563EB?style=for-the-badge)](https://apicourier.dev/download)
+[![Download](https://img.shields.io/badge/Download-Windows%20%7C%20macOS%20%7C%20Linux-2563EB?style=for-the-badge)](https://apicourier.dev/download)
 [![Docs](https://img.shields.io/badge/Docs-docs.apicourier.dev-10B981?style=for-the-badge)](https://docs.apicourier.dev)
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/apicourier)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/PCAjVpaJGu)
 
-[![Built with .NET](https://img.shields.io/badge/Built%20with-.NET%2010%20MAUI%20%2B%20Blazor-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
-[![Platforms](https://img.shields.io/badge/Platforms-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux%20(soon)-64748B)](https://apicourier.dev/roadmap)
+[![Built with .NET](https://img.shields.io/badge/Built%20with-.NET%2010%20%2B%20Blazor-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+[![Platforms](https://img.shields.io/badge/Platforms-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-64748B)](https://apicourier.dev/download)
 [![Pricing](https://img.shields.io/badge/Free%20core-Pro%20%245%2Fmo-22C55E)](https://apicourier.dev/#pricing)
 [![License](https://img.shields.io/badge/License-Proprietary%20(EULA)-475569)](https://apicourier.dev/license)
 
 <br />
 
-<img src="src/images/screenshots/hero-image-dark.png" alt="ApiCourier desktop app dark theme" width="820" />
+<img src="src/images/app/hero.png" alt="ApiCourier running a request with a C# post-response script: three tests passed against the JSON response" width="820" />
 
 </div>
 
@@ -38,9 +38,9 @@ Git-native, offline-first, and built for .NET teams - useful for anyone tired of
 | **Report a bug** | **[New bug report](https://github.com/apicourier/apicourier/issues/new?template=bug_report.yml)** |
 | **Request a feature** | **[New feature request](https://github.com/apicourier/apicourier/issues/new?template=feature_request.yml)** |
 | **Get help / ask a question** | **[New support request](https://github.com/apicourier/apicourier/issues/new?template=support_request.yml)** |
-| **Chat with the community** | **[Discord](https://discord.gg/apicourier)** |
+| **Chat with the community** | **[Discord](https://discord.gg/PCAjVpaJGu)** |
 | **Private / licensing support** | **[support@apicourier.dev](mailto:support@apicourier.dev)** |
-| **See what's next** | **[Roadmap](https://apicourier.dev/roadmap)** |
+| **See what's next** | **[Roadmap](https://apicourier.dev/roadmap)** · [Discussions](https://github.com/ApiCourier/ApiCourier/discussions) |
 | **What changed** | **[Changelog](https://apicourier.dev/changelog)** · [GitHub Releases](https://github.com/apicourier/apicourier/releases) |
 | **Talk to us about Teams** | **[Contact](https://apicourier.dev/contact)** |
 
@@ -50,71 +50,81 @@ Git-native, offline-first, and built for .NET teams - useful for anyone tired of
 
 ## Why .NET teams pick ApiCourier
 
-Parity with Postman/Bruno/Insomnia on the basics, real asymmetry where it matters: **C#, databases, and mocks.**
+Parity with Postman, Bruno and Insomnia on the basics. A real difference where it matters: **C#, databases, and mocks.**
 
-### Write tests in C#, not JavaScript
-Pre- and post-request scripting on the **full .NET runtime** via Roslyn - strongly-typed request/response handling, LINQ, records, and pattern matching. Import any **NuGet package** (Pro). No more JavaScript translation tax on a .NET codebase.
+### Write tests in the language you ship
+Pre-request and post-response scripts run on the **full .NET runtime** via Roslyn, in a separate worker process. Records, LINQ, pattern matching and typed responses. **NuGet packages** work on every plan: declare them once in the workspace's Git-tracked `scripts.nuget.yaml`, then just `using` them in any script.
 
 ```csharp
-// Post-request script - C#
-var user = ac.Response.Json();
-ac.Expect(user.id).To.Equal(123);
-ac.Environment.Set("userId", user.id);
+// Post-response script (C#)
+record User(int Id, string Email);
+
+var user = ac.Response.Json<User>();
+ac.Test("user loads", () =>
+    ac.Expect(ac.Response.StatusCode).To.Equal(200));
+ac.Environment.Set("userId", user.Id);
 ```
 
-> Prefer JS? A **Postman-compatible JavaScript engine** (ClearScript V8) ships in the box. Your existing Postman scripts run as-is. Mix and match per request.
+> Prefer JavaScript? A V8 engine ships in the box with the same `ac` API, and `pm` works as an alias so common Postman-style tests carry over. (`pm.sendRequest`, cookies and `require()` aren't supported yet.) Mix engines per request.
 
-### SQL queries as first-class artifacts `1.0`
-Git-tracked, parameterized SQL that composes with HTTP requests in flows - **verify the API actually wrote what it said it did.** SQLite ships **free**; Pro adds **Postgres, MSSQL, and MySQL**. Mixed HTTP + SQL flows share variables and detect **schema drift** on result sets.
+### Check what actually landed in the database
+SQL queries are Git-tracked files next to your requests. Chain **HTTP and SQL steps in one flow**, pass variables between them, and assert on the rows your API should have written. Declared result sets flag **schema drift**. SQLite is **free**; Pro adds Postgres, SQL Server and MySQL.
 
-### Smart Mock Gateway: mock, proxy, or both `1.0`
-Hybrid routing with priority path matching (exact → pattern → wildcard → proxy fallback). YAML-defined collections, **scripted dynamic mocks** in C# or JS, and three modes (mock-only, hybrid, proxy-only) for contract and integration tests. Stand up a contract-test environment in minutes.
+```sql
+SELECT Id, Status FROM Orders WHERE Id = {{orderId}};
+-- post-execute script (C#): Sql.AssertRowCount(1);
+```
 
-### Git-native, YAML-stored, offline-forever
-Collections, environments, and schemas live as plain **YAML next to your code**. Commit, diff, branch, and review like real source. **There is no cloud - and never will be.** Secrets never leave your machine.
+### Smart Gateway: mock it, proxy it, break it on purpose
+A local gateway with per-route **mock, proxy and reject** rules (free, unlimited). Anything you haven't mocked falls through to the real API, and every rule can run a C# or JavaScript script. Pro adds **chaos** (latency, random faults, truncated bodies), **traffic recording** to HAR/YAML, and **OpenAPI contract drift** checks.
 
-### Perpetual fallback license - no rug-pulls
-JetBrains-style licensing: after **12 consecutive paid months**, every Pro feature you've licensed keeps working on your machine, **forever**. No remote kill switches, no surprise bills. Cancel anytime, keep what you've paid for.
+### Let your AI agent run it, on your terms
+An **MCP server** ships with the app and the CLI. Claude Code, Claude Desktop, Cursor, VS Code and other MCP clients can list and run your saved requests, flows and SQL queries. You choose the access level **per environment** (none, read only, confirm each call, or full), every environment starts at none, and secret values are masked before the agent sees them.
 
-> **Looking for a fallback build?** Every release - including the older versions covered by your fallback cutoff date - is archived on **[GitHub Releases](https://github.com/apicourier/apicourier/releases)**. The [Download page](https://apicourier.dev/download) always serves the latest build; use Releases to grab the specific version your perpetual license covers. See [how the fallback license works](https://apicourier.dev/license).
+### Git-native, YAML-stored
+Collections, environments and flows are plain **YAML in your repo**. Commit, diff, branch and review them like source. There's no ApiCourier cloud for your work. Secrets live in an **encrypted vault** keyed by your OS keychain, never in the files you commit.
 
-### Native .NET desktop performance
-Built with **.NET MAUI + Blazor Hybrid** - native desktop performance without Electron bloat. Fast startup, low memory, smooth UI. The tool feels like the stack it's built for.
+### Keep what you paid for
+After **12 consecutive paid months** (right away on an annual plan), you keep a perpetual license to the version covered by your fallback date, Pro features included. No remote kill switches, no surprise bills.
+
+> **Looking for a fallback build?** Every release is archived on **[GitHub Releases](https://github.com/apicourier/apicourier/releases)**.
 
 ---
 
 ## How ApiCourier compares
 
+<!--
+Sources per row, all checked 2026-09-26 (comments can't sit between Markdown table rows; kept in sync with src/index.html #compare):
+C# + NuGet:  Postman https://learning.postman.com/docs/tests-and-scripts/write-scripts/intro-to-scripts | Bruno https://docs.usebruno.com/testing/script/external-libraries | Insomnia https://developer.konghq.com/insomnia/scripts/
+SQL in flow: Postman https://learning.postman.com/docs/use/send-requests/protocols/data/data-overview/ + https://learning.postman.com/docs/tests-and-scripts/datasets/create-datasets (Data requests; assertions alongside HTTP not documented) | Bruno https://www.usebruno.com/ | Insomnia https://insomnia.rest/changelog
+Mock/proxy/chaos: Postman https://learning.postman.com/docs/design-apis/mock-apis/local-mock-servers (local mocks + Chaos mode, no passthrough) | Bruno https://docs.usebruno.com/mock-servers/overview + https://github.com/usebruno/bruno/discussions/9014 (Beta, no passthrough) | Insomnia https://developer.konghq.com/insomnia/mock-servers/ + https://developer.konghq.com/insomnia/self-hosted-mocks/
+Git files:   Postman https://learning.postman.com/docs/use/native-git/overview (Collection v3 YAML in repo) | Bruno https://docs.usebruno.com/opencollection-yaml/overview | Insomnia https://developer.konghq.com/insomnia/storage/ + https://insomnia.rest/pricing
+No account:  Postman https://learning.postman.com/docs/getting-started/basics/using-api-client | Bruno https://docs.usebruno.com/license-overview | Insomnia https://developer.konghq.com/insomnia/storage/
+Protocols:   Postman https://learning.postman.com/docs/use/send-requests/protocols/protocols | Bruno https://docs.usebruno.com/send-requests/grpc/overview + https://docs.usebruno.com/send-requests/websocket/overview | Insomnia https://insomnia.rest/
+CLI JUnit:   Postman https://learning.postman.com/docs/postman-cli/postman-cli-run-collection | Bruno https://docs.usebruno.com/bru-cli/commandOptions | Insomnia https://developer.konghq.com/inso-cli/reference/run_collection/ (dot/list/min/progress/spec/tap only)
+-->
+
 | Feature | ApiCourier | Postman | Bruno | Insomnia |
 |---|:---:|:---:|:---:|:---:|
-| Git-native file storage | ✅ | ❌ | ✅ | Partial |
-| 100% offline capable | ✅ | Limited | ✅ | ✅ |
-| **C# scripting with NuGet imports** | ✅ | ❌ | ❌ | ❌ |
-| **SQL queries as artifacts** (SQLite free · Postgres/MSSQL/MySQL Pro) | `1.0` | Script only | ❌ | Plugins |
-| **Smart Mock Gateway** (hybrid proxy/mock) | `1.0` | Cloud-only, capped | ❌ | ❌ |
-| **Mixed HTTP + SQL flows** with schema drift | `1.0` | ❌ | ❌ | ❌ |
-| GraphQL, WebSocket, gRPC | ✅ | ✅ | ❌ | Partial |
-| Native desktop performance | ✅ | Electron | Electron | Electron |
-| Perpetual fallback license | ✅ | ❌ | ❌ | ❌ |
-| **Starting price (Pro)** | **$5/mo** | $19/user/mo | $6/user/mo | $12/user/mo |
+| **C# scripting, free on every tier** | ✅ | - | - | - |
+| Package imports in scripts | NuGet | npm | npm | Built-in libraries |
+| **SQL queries and assertions in the same flow as HTTP** | ✅ | Partial | - | - |
+| **Local mock gateway that proxies everything you haven't mocked** | ✅ | Mocks, no proxy | Mocks (beta) | Mock servers |
+| Chaos on your real backend: latency, faults, truncated bodies | ✅ Pro | Mocks only | Mock delay only | - |
+| Collections as plain files in your Git repo | ✅ | ✅ | ✅ | Git Sync |
+| Works without an account | ✅ | Limited | ✅ | Limited |
+| GraphQL, WebSocket and gRPC | ✅ | ✅ | ✅ | ✅ |
+| CLI with JUnit output for CI | ✅ | ✅ | ✅ | CLI, no JUnit |
 
-<sub>`1.0` = shipping in the v1.0 release. Insiders get these builds as they roll out ahead of general availability.</sub>
+<sub>Pro marks features in ApiCourier's paid tier. Based on each product's public documentation as of September 2026. Spotted something out of date? [Tell us](https://apicourier.dev/contact).</sub>
 
 ---
 
 ## Get started in under 3 minutes
 
-From an OpenAPI spec to a C# test suite in your own Git repo.
-
-1. **Import OpenAPI** - Drop your OpenAPI 3.x spec (or a Postman / Bruno / cURL collection) into ApiCourier. It auto-generates collections, auth, and folder structure.
-2. **Write tests in C#** - Send requests, add strongly-typed assertions, and configure environments. Pre/post-request scripting runs on the full .NET runtime.
-3. **Commit & share** - Collections are YAML files in your repo. Commit, review diffs, and share via Git like any other code.
-
-```bash
-git add collections/
-git commit -m "Add user endpoints"
-git push
-```
+1. **Import your spec** - Drop in an OpenAPI 3.x or Swagger spec, or a Postman, Bruno or cURL export. You get collections, auth and folders, written as YAML.
+2. **Test in C# (or JS)** - Send requests, add typed assertions, and chain SQL checks in flows.
+3. **Commit and review** - Collections are YAML files in your repo. Review them in pull requests like any other code.
 
 Full walkthrough: **[docs.apicourier.dev](https://docs.apicourier.dev)**
 
@@ -122,94 +132,88 @@ Full walkthrough: **[docs.apicourier.dev](https://docs.apicourier.dev)**
 
 ## CLI & CI/CD
 
-ApiCourier ships with a command-line runner for headless execution in your pipelines, with **JUnit XML** and **JSON** reporters.
+The CLI is a free .NET 10 global tool, so it runs anywhere .NET does - no desktop app needed.
 
 ```bash
-# Run a collection or flow in CI and emit JUnit XML
-apicourier run ./collections/users.flow.yaml --reporter junit --out results.xml
+dotnet tool install -g ApiCourier.CLI
+
+# Run a collection in CI and write JUnit XML
+apicourier run collection "Smoke Tests" --env ci --trust-scripts --reporter console,junit --out ./test-results
 ```
 
-Wire the output into GitHub Actions, Azure DevOps, GitLab CI, or any runner that understands JUnit. See the **[CLI docs](https://docs.apicourier.dev)** for the full command reference.
+`--trust-scripts` lets the C# scripts in your repo run. Without it they are skipped, and your tests may pass without running. Pro features work on a CI runner when you set `APICOURIER_LICENSE_KEY`.
+
+`run request | collection | flow | query`, console/JSON/JUnit reporters, stable exit codes. Set `APICOURIER_TELEMETRY_DISABLED=1` to turn telemetry off in CI.
 
 ---
 
 ## What's in the box
 
-**Shipped & stable**
-
-- Full **HTTP/HTTPS** client - all methods, headers, Bearer/Basic/API-Key auth, OAuth 2.0, client certs & custom CA bundles
-- **GraphQL**, **WebSocket**, and **gRPC** clients (schema introspection, server reflection, message templates)
-- **C# scripting** (Roslyn) and **JavaScript scripting** (ClearScript V8, Postman-compatible)
-- **Environments & variables** with nested substitution and circular-reference detection
-- **Flow Runner** - sequential and advanced flows with branching, conditions, retries, and CSV/JSON data runs
-- **Import** from OpenAPI 3.0/3.1, Swagger 2.0, Postman (v2.0/v2.1), Bruno, and cURL
-- **Code generation** - export requests as C#, JavaScript, Python, or cURL
-- **Git integration** - commit UI, branch context, status panel, file watching, smart commit messages
-- **Smart Gateway** - local intercept/mock gateway with hot-reload, traffic recording (HAR/YAML), chaos engineering (latency & fault injection), contract drift detection, gateway scripting, and a PCI compliance redaction pack
+- **HTTP** with every method and auth type: OAuth 2.0 (incl. PKCE), Bearer, Basic, API keys, client certificates and CA bundles
+- **GraphQL** (with introspection), **WebSocket**, and **gRPC** (unary and server streaming, with reflection)
+- **C# scripting** (Roslyn) and **JavaScript scripting** (V8), plus **NuGet packages** from nuget.org
+- **SQL queries** against SQLite (free) and Postgres, SQL Server and MySQL (Pro), with schema drift detection
+- **Flows** mixing HTTP and SQL steps (up to 10 steps on Free); loops, retries, step guards and unlimited steps in Pro
+- **Smart Gateway** - mock/proxy/reject rules and gateway scripts (free); chaos, recording and contract drift (Pro)
+- **Secrets** - encrypted vault, `.env` files, domain-locked secrets and redaction everywhere
+- **Import** from OpenAPI 3.0/3.1, Swagger 2.0, Postman (v2.0/v2.1), Bruno and cURL; **export** to Postman v2.1
+- **Code generation** - C# HttpClient, JavaScript fetch, Python, PowerShell and cURL
+- **Visual Git UI** (Pro) - diff, stage, commit, branch, push and pull
+- **Response history** kept for 90 days
 - **CLI** with JUnit/JSON reporters for CI/CD
+- **MCP server** for AI agents, with per-environment access and masked secrets
 
-**Coming in v1.0** `1.0`
-
-- First-class **SQL queries** (SQLite free; Postgres/MSSQL/MySQL Pro)
-- **Mixed HTTP + SQL flows** with shared variables & schema-drift detection
-- **Smart Mock Gateway** - hybrid proxy/mock routing
-- **NuGet & NPM** package imports in Pro scripts
-
-See the full **[Roadmap](https://apicourier.dev/roadmap)**
+See what's shipping next on the **[Roadmap](https://apicourier.dev/roadmap)**.
 
 ---
 
 ## Editions
 
-| | Free | Pro | Team | Enterprise |
-|---|---|---|---|---|
-| **Price** | **$0** forever | **$5/mo** ($50/yr) | **$15**/user/mo | **$35**/user/mo |
-| Full API client, unlimited collections | ✅ | ✅ | ✅ | ✅ |
-| HTTP · GraphQL · gRPC · WebSocket | ✅ | ✅ | ✅ | ✅ |
-| C# & JS scripting (sandboxed) | ✅ | ✅ | ✅ | ✅ |
-| SQL queries (**SQLite**) `1.0` | ✅ | ✅ | ✅ | ✅ |
-| CLI + JUnit XML for CI/CD | ✅ | ✅ | ✅ | ✅ |
-| NuGet/NPM imports · SQL network engines `1.0` | ❌ | ✅ | ✅ | ✅ |
-| Smart Mock Gateway · advanced flows · Git UI `1.0` | ❌ | ✅ | ✅ | ✅ |
-| Perpetual fallback license | ❌ | ✅ | ✅ | ✅ |
-| Shared environments, schema registry, team dashboards | ❌ | ❌ | ✅ | ✅ |
-| SSO/SCIM, secret vaults, audit logging, RBAC | ❌ | ❌ | ❌ | ✅ |
+| | Free | Pro |
+|---|---|---|
+| **Price** | **$0** forever | **$5/mo** or $50/yr |
+| Full API client, unlimited collections | ✅ | ✅ |
+| C# & JS scripting, NuGet packages | ✅ | ✅ |
+| SQL queries (SQLite) | ✅ | ✅ |
+| Smart Gateway: mock, proxy & reject rules | ✅ | ✅ |
+| CLI + JUnit XML for CI/CD | ✅ | ✅ |
+| Postgres/SQL Server/MySQL | - | ✅ |
+| Gateway chaos, recording, contract drift | - | ✅ |
+| Flows | Up to 10 steps | Unlimited, plus loops, retries & guards |
+| Visual Git UI | - | ✅ |
+| Perpetual fallback license (after 12 paid months) | - | ✅ |
 
-**[Compare full plans](https://apicourier.dev/#pricing)** · Every Pro feature you've paid for keeps working - **[how the perpetual fallback license works](https://apicourier.dev/license)**.
+**Team** ($15/user/mo) is planned and not available yet: **[tell us what your team needs](https://apicourier.dev/contact?topic=team)**. **Enterprise** ($35/user/mo) is by agreement: **[talk to us](https://apicourier.dev/contact?topic=enterprise)**. **[Compare full plans](https://apicourier.dev/#pricing)**
 
 ---
 
 ## Platform support
 
-| Platform | Status |
-|---|---|
-| **Windows 10 / 11** | Fully supported & stable |
-| **macOS** (Intel + Apple Silicon) | Active beta - builds shipping now |
-| **Linux** | Planned |
-| **Web** (Blazor WebAssembly) | Planned (after 1.0) |
+| Platform | Package | Notes |
+|---|---|---|
+| **Windows 10 (1809+) / 11** | x64 `.msix` | Signed; updates itself |
+| **macOS 15+** | Apple Silicon `.pkg` | Signed and notarized; updates itself. Intel Macs aren't supported |
+| **Linux** | x64 / ARM64 AppImage and tarball | Ubuntu 22.04+, Debian 12+, Fedora 37+ (WebKitGTK 4.1); updates itself |
 
-**[Download the latest build](https://apicourier.dev/download)** · Older versions (including perpetual-fallback builds) are archived on **[GitHub Releases](https://github.com/apicourier/apicourier/releases)**.
+**[Download the latest build](https://apicourier.dev/download)** · Older versions (including perpetual-fallback builds) are archived on **[GitHub Releases](https://github.com/apicourier/apicourier/releases)**
+
+---
+
+## Privacy
+
+Your collections, environments, requests, responses, scripts, connection strings and secrets never leave your machine. By default the app sends crash, error and performance reports and a daily check-in with a random install ID; usage analytics are off unless you opt in. Turn it all off in **Settings → Privacy & Diagnostics**, or with `APICOURIER_TELEMETRY_DISABLED=1`. Details: **[Privacy Policy](https://apicourier.dev/privacy)**.
 
 ---
 
 ## Support & community
 
-- **[Discord](https://discord.gg/apicourier)** - usage help, tips, and general discussion
+- **[Discord](https://discord.gg/PCAjVpaJGu)** - usage help, tips, and general discussion
+- **[Discussions](https://github.com/ApiCourier/ApiCourier/discussions)** - ideas and roadmap feedback
 - **[Issue tracker](https://github.com/apicourier/apicourier/issues)** - bugs, feature requests, and support questions (templates provided)
 - **[support@apicourier.dev](mailto:support@apicourier.dev)** - private support for licensing, account, or sensitive issues
 - **[Documentation](https://docs.apicourier.dev)** - guides, references, and examples
 
 When filing a bug, the template will ask for your **app version**, **OS/platform**, and **steps to reproduce** - having those ready helps us triage fast.
-
----
-
-## Roadmap highlights
-
-- **In progress:** macOS support · response-viewing enhancements (JSONPath builder, full-text search)
-- **Next up:** SQL queries as artifacts · GraphQL gateway · shadow/conformance mode · compliance redaction packs (HIPAA, GDPR) · Linux support
-- **Future:** web version · team collaboration · capability marketplace + SDK · API↔DB correlation diff view · stateful mock scenarios · protocol extensions (WebSocket/gRPC/SSE)
-
-Full, always-current roadmap: **[apicourier.dev/roadmap](https://apicourier.dev/roadmap)**
 
 ---
 
@@ -227,8 +231,6 @@ ApiCourier is a commercial product of **ApiCourier LLC**.
 
 **Built by developers, for developers.**
 
-[Website](https://apicourier.dev) · [Download](https://apicourier.dev/download) · [Docs](https://docs.apicourier.dev) · [Discord](https://discord.gg/apicourier) · [Roadmap](https://apicourier.dev/roadmap)
-
-<sub>© ApiCourier LLC - C# · Git-Native · Offline-First</sub>
+[Website](https://apicourier.dev) · [Download](https://apicourier.dev/download) · [Docs](https://docs.apicourier.dev) · [Discord](https://discord.gg/PCAjVpaJGu) · [Roadmap](https://apicourier.dev/roadmap)
 
 </div>

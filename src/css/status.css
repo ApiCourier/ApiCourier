@@ -1,0 +1,116 @@
+/* Small status pages: checkout success, checkout cancelled, 404. Loaded AFTER main.css and reuses
+   its tokens and components; everything here is specific to these pages. Same rules: plain CSS,
+   no gradients, glows or glass, red (--accent) for actions only. */
+
+.status-page .page-head { padding: 96px 0 48px; border-bottom: 0; }
+.status-page .page-body { padding: 0 0 112px; }
+.status-narrow { max-width: 720px; margin: 0 auto; }
+
+/* Visible keyboard focus inside the page (main.css covers .btn and plain links). */
+.status-page a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* Eyebrow with a status mark in front of it. */
+.status-eyebrow { display: inline-flex; align-items: center; gap: 8px; }
+.status-eyebrow svg { width: 16px; height: 16px; flex: 0 0 16px; }
+.status-eyebrow-ok { color: var(--ok); }
+
+.status-page .cta-row { margin-top: 32px; }
+.status-card .cta-row { margin-top: 28px; justify-content: flex-start; }
+
+/* A card of text blocks separated by hairlines. */
+.status-card {
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-raised);
+}
+.status-card + .status-card { margin-top: 20px; }
+.status-card h2 { font-size: 20px; line-height: 1.3; letter-spacing: -0.015em; }
+.status-card > p { margin: 10px 0 0; color: var(--text-2); font-size: 15.5px; }
+.status-card a:not(.btn) { color: var(--text); border-bottom: 1px solid var(--border-strong); }
+.status-card a:not(.btn):hover { border-color: var(--text-2); }
+.status-card strong { color: var(--text); font-weight: 600; }
+
+/* Numbered next steps. */
+.next-steps { list-style: none; margin: 20px 0 0; padding: 0; counter-reset: step; }
+.next-steps li {
+  position: relative;
+  padding: 0 0 0 44px;
+  color: var(--text-2);
+  font-size: 15.5px;
+  counter-increment: step;
+}
+.next-steps li + li { margin-top: 18px; }
+.next-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.next-steps .step-head { display: block; color: var(--text); font-weight: 600; }
+
+/* Order reference: Stripe session ids are long and unbroken. */
+.status-ref { margin-top: 18px; }
+.status-ref-label { display: block; font-size: 12.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-3); }
+.status-ref code {
+  display: block;
+  margin-top: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-2);
+  font-size: 13px;
+  word-break: break-all;
+}
+
+/* Link grid: tiles that each go somewhere useful. */
+.status-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.status-link {
+  display: block;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-subtle);
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+.status-link:hover { border-color: var(--border-strong); background: var(--bg-raised); }
+.status-link-title { display: block; color: var(--text); font-weight: 600; font-size: 15.5px; }
+.status-link-title span { color: var(--text-3); }
+.status-link-desc { display: block; margin-top: 4px; color: var(--text-2); font-size: 14px; }
+.status-card .status-link { border-bottom: 1px solid var(--border); }
+.status-card .status-link:hover { border-color: var(--border-strong); }
+
+/* 404: the missing path, and a small framed screenshot. */
+.missing-path {
+  display: inline-block;
+  max-width: 100%;
+  margin: 20px 0 0;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-raised);
+  color: var(--text-2);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.missing-path code { padding: 0; border: 0; background: none; color: inherit; }
+.missing-path .code-status { color: var(--text); font-weight: 600; }
+.status-shot { max-width: 720px; margin: 56px auto 0; }
+.status-shot-caption { margin: 12px 0 0; text-align: center; font-size: 13.5px; color: var(--text-3); }
+
+@media (max-width: 560px) {
+  .status-page .page-head { padding: 64px 0 36px; }
+  .status-card { padding: 24px 20px; }
+  .status-links { grid-template-columns: 1fr; }
+  .status-page .cta-row .btn { flex: 1 1 100%; }
+}

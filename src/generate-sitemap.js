@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 
 const SITE_ORIGIN = 'https://apicourier.dev';
 const ROOT = __dirname;
@@ -18,9 +19,23 @@ function extractCanonical(html) {
   return match ? match[1].trim() : null;
 }
 
-function getIsoDateFromMtime(filePath) {
-  const mtime = fs.statSync(filePath).mtime;
-  return mtime.toISOString().slice(0, 10);
+// Last-modified comes from the page's last git commit, so a fresh CI checkout
+// doesn't stamp every URL with the build date. Falls back to the file's mtime
+// for uncommitted pages or when git isn't available.
+function getLastModified(filePath) {
+  try {
+    const date = execFileSync('git', ['log', '-1', '--format=%cs', '--', filePath], {
+      cwd: ROOT,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore']
+    }).trim();
+    if (date) {
+      return date;
+    }
+  } catch {
+    // Fall through to mtime.
+  }
+  return fs.statSync(filePath).mtime.toISOString().slice(0, 10);
 }
 
 function collectHtmlFiles(root) {
@@ -47,7 +62,7 @@ function buildSitemapEntries(files) {
 
     entries.push({
       loc: canonical,
-      lastmod: getIsoDateFromMtime(filePath)
+      lastmod: getLastModified(filePath)
     });
   }
 

@@ -1,261 +1,348 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <title>ApiCourier - The API Client That Speaks C#</title>
-  <meta name="title" content="ApiCourier - The API Client That Speaks C#" />
+  <title>ApiCourier - 200 OK is lying to you | The API client that speaks C#</title>
+  <meta name="title" content="ApiCourier - The API client that speaks C# and checks your database" />
   <meta name="description"
-    content="NuGet-powered C# scripting, database assertions, and a smart mock gateway — Git-native and offline-first. Built for .NET teams, useful for anyone tired of 200 OK lying to them." />
+    content="ApiCourier is the API client for .NET teams that checks what your API actually did: C# scripting, SQL assertions in the same flow, and a Smart Gateway to mock, proxy and break things. Git-native YAML, free core, Pro $5/mo." />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://apicourier.dev/" />
-  <meta property="og:title" content="ApiCourier - The API Client That Speaks C#" />
+  <meta property="og:title" content="ApiCourier - 200 OK is lying to you" />
   <meta property="og:description"
-    content="NuGet scripting, DB assertions, and a smart mock gateway for .NET teams. Write integration tests in the language you actually ship." />
+    content="Call your API, then check the row it should have written, in the same flow. C# scripting, SQL assertions and a Smart Gateway for .NET teams." />
   <meta property="og:image" content="https://apicourier.dev/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
 
-  <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:url" content="https://apicourier.dev/" />
-  <meta property="twitter:title" content="ApiCourier - The API Client That Speaks C#" />
-  <meta property="twitter:description"
-    content="NuGet scripting, DB assertions, and a smart mock gateway for .NET teams. Write integration tests in the language you actually ship." />
-  <meta property="twitter:image" content="https://apicourier.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://apicourier.dev/" />
+  <meta name="twitter:title" content="ApiCourier - 200 OK is lying to you" />
+  <meta name="twitter:description"
+    content="Call your API, then check the row it should have written, in the same flow. C# scripting, SQL assertions and a Smart Gateway for .NET teams." />
+  <meta name="twitter:image" content="https://apicourier.dev/og-image.png" />
 
-  <meta name="keywords"
-    content="C# API client, .NET API testing, NuGet scripting, database assertions, integration testing, Postman alternative, Bruno alternative, mock gateway, Git-native, offline-first, REST client, SQL Server testing" />
   <meta name="author" content="ApiCourier" />
   <meta name="robots" content="index, follow" />
 
   <link rel="canonical" href="https://apicourier.dev/" />
-  <link rel="icon" type="image/png" href="images/apicourierlogo512.png" />
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/png" href="/images/apicourierlogo512.png" />
+  <link rel="stylesheet" href="/css/main.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "ApiCourier",
     "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Windows, macOS",
+    "operatingSystem": "Windows, macOS, Linux",
     "url": "https://apicourier.dev/",
     "downloadUrl": "https://apicourier.dev/download",
     "image": "https://apicourier.dev/og-image.png",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
+    "offers": [
+      { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Pro", "price": "5", "priceCurrency": "USD",
+        "priceSpecification": { "@type": "UnitPriceSpecification", "price": "5", "priceCurrency": "USD", "unitText": "MONTH" } }
+    ],
     "publisher": {
       "@type": "Organization",
       "name": "ApiCourier LLC",
       "url": "https://apicourier.dev/"
     },
-    "description": "The API client that speaks C#. NuGet-powered scripting, database assertions, and a smart mock gateway for .NET teams — Git-native and offline-first."
+    "description": "The API client that speaks C#. Scripting on the full .NET runtime, SQL queries and assertions in the same flow as your HTTP requests, and a Smart Gateway to mock, proxy and break things. Git-native YAML storage."
   }
   </script>
+  <script type="application/ld+json" data-bake="faq-jsonld"></script>
 </head>
-
-<body class="min-h-screen text-slate-100 antialiased">
-
+<body>
   <site-header data-page="index"></site-header>
 
-  <main id="top" class="mx-auto flex max-w-7xl flex-col gap-24 px-4 pb-20 pt-8 sm:px-6 lg:px-8 lg:pt-12">
-
-    <section id="hero" class="flex flex-col gap-12 pt-2 lg:flex-row lg:items-start lg:gap-16">
-
-      <div class="flex-1 space-y-8 animate-fade-in-up lg:flex-[0.78]">
-        <div class="space-y-4">
-          <h1 class="text-4xl font-black tracking-tight text-slate-50 sm:text-5xl lg:text-6xl leading-tight">
-            The API client that speaks C#
-            <span class="gradient-text block mt-2">and tests your database.</span>
-          </h1>
-          <p class="max-w-2xl text-lg text-slate-300 leading-relaxed sm:text-xl">
-            <strong class="text-white">NuGet-powered scripting, database assertions, and a smart mock gateway</strong>
-            all Git-native and offline-first.
-            Built for .NET teams, useful for anyone tired of <em>200 OK</em> lying to them.
-          </p>
+  <main id="main">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero">
+      <div class="wrap hero-copy">
+        <p class="eyebrow">The API client for .NET teams</p>
+        <h1><code>200 OK</code> is lying to you.</h1>
+        <p class="lede">
+          ApiCourier checks what your API actually did. Write tests in C#, query the database in the
+          same run, and mock or break any dependency. Everything is plain YAML in your repo.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/download">Download for free</a>
+          <a class="btn btn-ghost" href="#features">See how it works</a>
         </div>
-
-        <div class="grid gap-3 sm:grid-cols-2 text-sm">
-          <div class="flex items-start gap-3">
-            <svg class="h-5 w-5 text-amber-400 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24"
-              stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-            </svg>
-            <div>
-              <div class="font-semibold text-slate-100">C# + NuGet Scripting</div>
-              <div class="text-slate-400 text-xs mt-0.5">Import your favorite .NET libraries into pre/post scripts</div>
-            </div>
-          </div>
-          <div class="flex items-start gap-3">
-            <svg class="h-5 w-5 text-emerald-400 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24"
-              stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-            </svg>
-            <div>
-              <div class="font-semibold text-slate-100">SQL Queries + Mixed Flows <span
-                  class="ml-1 rounded bg-amber-500/15 text-amber-300 text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 align-middle">1.0</span>
-              </div>
-              <div class="text-slate-400 text-xs mt-0.5">SQLite free, network engines Pro, verify what the API
-                actually wrote</div>
-            </div>
-          </div>
-          <div class="flex items-start gap-3">
-            <svg class="h-5 w-5 text-purple-400 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24"
-              stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-            </svg>
-            <div>
-              <div class="font-semibold text-slate-100">Smart Mock Gateway <span
-                  class="ml-1 rounded bg-amber-500/15 text-amber-300 text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 align-middle">1.0</span>
-              </div>
-              <div class="text-slate-400 text-xs mt-0.5">Hybrid proxy/mock routing for contract &amp; integration tests
-              </div>
-            </div>
-          </div>
-          <div class="flex items-start gap-3">
-            <svg class="h-5 w-5 text-sky-400 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24"
-              stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-            </svg>
-            <div>
-              <div class="font-semibold text-slate-100">Perpetual Fallback License</div>
-              <div class="text-slate-400 text-xs mt-0.5">Every Pro feature you've paid for keeps working, forever</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-cta-group">
-          <div class="hero-cta-row">
-            <site-cta data-href="#waitlist" data-variant="solid" data-text="Join the Waitlist"></site-cta>
-            <a href="https://github.com/apicourier/apicourier"
-              class="hero-github-btn inline-flex items-center gap-2 rounded-full border border-slate-600/70 px-6 py-4 text-base font-semibold hover:border-slate-400 hover:text-slate-200 transition-all"
-              target="_blank" rel="noopener noreferrer">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M12 .5C5.648.5.5 5.648.5 12c0 5.088 3.292 9.395 7.865 10.923.575.11.785-.25.785-.556 0-.275-.01-1.007-.015-1.978-3.2.696-3.878-1.543-3.878-1.543-.523-1.33-1.277-1.684-1.277-1.684-1.043-.713.079-.699.079-.699 1.153.081 1.76 1.184 1.76 1.184 1.026 1.758 2.691 1.251 3.347.958.103-.744.402-1.252.732-1.54-2.554-.29-5.236-1.277-5.236-5.683 0-1.255.448-2.28 1.183-3.084-.119-.29-.513-1.459.112-3.04 0 0 .965-.309 3.162 1.178a10.98 10.98 0 0 1 2.879-.387c.977.004 1.962.132 2.88.387 2.196-1.487 3.16-1.178 3.16-1.178.626 1.581.232 2.75.114 3.04.737.804 1.182 1.829 1.182 3.084 0 4.418-2.687 5.389-5.25 5.673.414.357.783 1.06.783 2.137 0 1.543-.014 2.784-.014 3.164 0 .309.207.672.79.556C20.21 21.39 23.5 17.084 23.5 12 23.5 5.648 18.352.5 12 .5Z" />
-              </svg>
-              Star on GitHub
-            </a>
-          </div>
-          <p class="hero-cta-note text-xs text-slate-400">
-            Free core <span aria-hidden="true">•</span> Pro $5/mo <span aria-hidden="true">•</span> 12-month perpetual
-            fallback license
-          </p>
-        </div>
+        <p class="fineprint">Windows, macOS (Apple Silicon) and Linux. Free forever, no account needed.</p>
       </div>
 
-      <div class="hero-shot-column flex-1 animate-fade-in lg:flex-[1.22]">
-        <figure class="app-shot-stack relative">
-          <img src="images/screenshots/hero-image-light.png" alt="ApiCourier light theme desktop app preview."
-            class="app-shot-card app-shot-back" loading="eager" decoding="async" />
-          <img src="images/screenshots/hero-image-dark.png" alt="ApiCourier dark theme desktop app preview."
-            class="app-shot-card app-shot-front" loading="eager" decoding="async" />
+      <div class="wrap-wide">
+        <figure class="shot hero-shot">
+          <img src="/images/app/hero.png" alt="The ApiCourier window: a GET request to a products API with a C# post-response script, 200 OK and three passing tests, and the open requests listed as tabs down the right side." width="1600" height="1000" />
         </figure>
       </div>
     </section>
 
-    <section id="why-apicourier" class="fade-in-section space-y-8">
-      <div class="text-center max-w-3xl mx-auto">
-        <h2 class="text-3xl font-bold text-slate-50 sm:text-4xl">Why .NET teams pick ApiCourier</h2>
-        <p class="mt-4 text-lg text-slate-300">
-          C# scripting, database assertions, and a smart mock gateway - the things Postman and Bruno don&rsquo;t do.
-        </p>
+    <!-- ============================== STAT CARDS ============================== -->
+    <!-- Product facts only: every number here must stay true of the shipped app. -->
+    <section class="wrap-wide stats" aria-label="At a glance">
+      <div class="stat">
+        <p class="stat-value">~28<span>ms</span></p>
+        <p class="stat-label">to run a C# test script once the engine is warm.</p>
       </div>
-
-      <div id="index-feature-cards" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
+      <div class="stat">
+        <p class="stat-value">HTTP<span>+</span>SQL</p>
+        <p class="stat-label">in one flow, with variables passed between the steps.</p>
+      </div>
+      <div class="stat">
+        <p class="stat-value">.yaml</p>
+        <p class="stat-label">for every collection, in your repo instead of our cloud.</p>
+      </div>
+      <div class="stat">
+        <p class="stat-value">$0</p>
+        <p class="stat-label">for the full client. No account, no card.</p>
+      </div>
     </section>
 
-    <section id="features" class="fade-in-section space-y-10">
-      <div class="text-center max-w-3xl mx-auto">
-        <h2 class="text-3xl font-bold text-slate-50 sm:text-4xl">How ApiCourier compares</h2>
-        <p class="mt-4 text-base text-slate-300">
-          Parity on the basics. Real asymmetry where it matters - C#, databases, and mocks.
-        </p>
-        <p class="mt-3 text-xs text-slate-400">
-          <span
-            class="inline-block rounded bg-amber-500/15 text-amber-300 text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 align-middle mr-1">1.0</span>
-          = shipping in the v1.0 release. Available to insiders as builds roll out.
-        </p>
+    <!-- ============================== FEATURES ============================== -->
+    <section id="features" class="section">
+      <div class="wrap section-head">
+        <p class="eyebrow">What other API clients can't do</p>
+        <h2>Test the whole round trip, not just the response.</h2>
       </div>
 
-      <div id="index-feature-table" class="glass-strong rounded-2xl overflow-hidden border border-slate-700/50"></div>
-    </section>
-
-    <section id="workflow" class="fade-in-section">
-      <div class="glass-strong rounded-2xl p-8 sm:p-12 border border-slate-700/50">
-        <div class="text-center max-w-3xl mx-auto mb-12">
-          <h2 class="text-3xl font-bold text-slate-50 sm:text-4xl">Get started in under 3 minutes</h2>
-          <p class="mt-4 text-base text-slate-300">
-            From an OpenAPI spec to a C# test suite in your own Git repo.
-          </p>
+      <!-- Flagship: SQL, full width -->
+      <div class="wrap-wide flagship">
+        <div class="flagship-copy">
+          <div>
+            <p class="eyebrow">SQL in the same run</p>
+            <h3>Check the row, not just the response.</h3>
+          </div>
+          <div>
+            <p>
+              A <code>201 Created</code> only means the API said yes. SQL queries are files that sit next to
+              your requests: chain HTTP and SQL steps in one flow, pass variables between them, and assert on
+              what actually landed in the database.
+            </p>
+            <ul class="ticks ticks-inline">
+              <li>SQLite on every plan; Postgres, SQL Server and MySQL on Pro</li>
+              <li>Declared result sets flag schema drift</li>
+              <li>Read-only connections are guarded against writes</li>
+            </ul>
+          </div>
         </div>
+        <figure class="shot">
+          <img src="/images/app/sql.png" alt="An ApiCourier SQL query joining orders and customers on a SQLite connection, returning order 1042 with status Paid, next to the database schema." width="1600" height="1000" loading="lazy" />
+        </figure>
+      </div>
 
-        <div id="index-workflow-steps" class="mb-8 grid gap-6 md:grid-cols-3"></div>
+      <!-- Two cards side by side -->
+      <div class="wrap-wide card-pair">
+        <article class="card">
+          <div class="card-copy">
+            <p class="eyebrow">C# scripting</p>
+            <h3>Write tests in the language you ship.</h3>
+            <p>
+              Scripts run on the full .NET runtime via Roslyn, in a separate worker, with records, LINQ and
+              typed responses. NuGet packages from nuget.org work too: declare them once, then just
+              <code>using</code> them. Prefer JavaScript? It's there, with the same API.
+            </p>
+          </div>
+          <pre class="code-panel card-media" aria-label="A C# test script using a NuGet package"><code><span class="c">// FluentAssertions is declared once in scripts.nuget.yaml</span>
+<span class="k">using</span> FluentAssertions;
 
-        <div id="index-workflow-demo"></div>
+<span class="k">record</span> <span class="t">User</span>(<span class="t">int</span> Id, <span class="t">string</span> Email, <span class="t">string</span>[] Roles);
 
-        <div id="index-workflow-cta" class="mt-10 text-center"></div>
+<span class="k">var</span> users = ac.Response.Json&lt;<span class="t">User</span>[]&gt;();
+
+ac.Test(<span class="s">"admins have verified emails"</span>, () =&gt;
+    users.Where(u =&gt; u.Roles.Contains(<span class="s">"admin"</span>))
+         .Should().OnlyContain(u =&gt; u.Email.EndsWith(<span class="s">"@acme.io"</span>)));</code></pre>
+        </article>
+        <article class="card">
+          <div class="card-copy">
+            <p class="eyebrow">Smart Gateway</p>
+            <h3>Mock it, proxy it, break it on purpose.</h3>
+            <p>
+              Point your app at a local gateway and decide per route: mock it, pass it through to the real
+              service, or reject it. Mock, proxy and reject are free and unlimited; chaos (latency, faults,
+              truncated bodies) and traffic recording are <span class="pro">Pro</span>.
+            </p>
+          </div>
+          <figure class="shot card-media">
+            <img src="/images/app/gateway-corner.png" alt="A running ApiCourier Smart Gateway on localhost with four rules: mock payments, chaos on inventory, reject legacy routes and record user traffic." width="1060" height="560" loading="lazy" />
+          </figure>
+        </article>
       </div>
     </section>
 
-    <section id="pricing" class="fade-in-section space-y-10">
-      <div class="text-center max-w-3xl mx-auto">
-        <h2 class="text-3xl font-bold text-slate-50 sm:text-4xl">Pricing that respects developers</h2>
-        <p class="mt-4 text-lg text-slate-300">
-          JetBrains-style licensing: <strong class="text-white">After 12 consecutive paid months, keep a covered
-            fallback version forever.</strong>
-          No remote kill switches, no surprise bills.
+    <!-- ============================== WORKS WITH ============================== -->
+    <section id="works-with" class="section">
+      <div class="wrap section-head">
+        <p class="eyebrow">Works with</p>
+        <h2>Fits the stack you already have.</h2>
+      </div>
+      <div class="wrap-wide wall">
+        <div class="wall-group">
+          <p class="wall-label">Import from</p>
+          <span class="tile">Postman</span><span class="tile">Bruno</span><span class="tile">OpenAPI 3.x</span><span class="tile">Swagger 2.0</span><span class="tile">cURL</span>
+        </div>
+        <div class="wall-group">
+          <p class="wall-label">Query</p>
+          <span class="tile">SQLite</span><span class="tile">PostgreSQL <span class="pro">Pro</span></span><span class="tile">SQL Server <span class="pro">Pro</span></span><span class="tile">MySQL <span class="pro">Pro</span></span>
+        </div>
+        <div class="wall-group">
+          <p class="wall-label">Speak</p>
+          <span class="tile">REST</span><span class="tile">GraphQL</span><span class="tile">WebSocket</span><span class="tile">gRPC</span>
+        </div>
+        <div class="wall-group">
+          <p class="wall-label">Run on</p>
+          <span class="tile">Windows</span><span class="tile">macOS</span><span class="tile">Linux</span><span class="tile">Any CI with .NET</span><span class="tile">JUnit XML</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== HOW IT WORKS (band) ============================== -->
+    <section id="how" class="band">
+      <div class="wrap section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>From an OpenAPI spec to a test suite in your repo.</h2>
+        <p class="section-sub">Three steps. No account, no workspace invite, no sync.</p>
+      </div>
+      <div class="wrap how-grid">
+        <ol class="steps" role="tablist" aria-label="How it works" aria-orientation="vertical" data-bake="home-steps"></ol>
+        <!-- One screenshot per step, cross-faded by js/home.js; the steps above are its tabs. -->
+        <figure class="shot step-panel" id="step-panel" role="tabpanel" data-bake="home-step-panel"></figure>
+      </div>
+    </section>
+
+    <!-- ============================== EVERYTHING ELSE ============================== -->
+    <section id="everything" class="section">
+      <div class="wrap section-head">
+        <p class="eyebrow">And everything you expect</p>
+        <h2>A complete API client on day one.</h2>
+      </div>
+      <div class="wrap basics">
+        <div class="basic"><h3>Real auth</h3><p>OAuth 2.0 (including PKCE), Bearer, Basic and API keys, plus client certificates and custom CA bundles.</p></div>
+        <div class="basic"><h3>Secrets done right</h3><p>An AES-256 encrypted vault keyed by your OS keychain, <code>.env</code> files, and secrets locked to the hosts they belong to.</p></div>
+        <div class="basic"><h3>CI-ready CLI</h3><p><code>dotnet tool install -g ApiCourier.CLI</code>, then run collections and flows with JUnit output and stable exit codes.</p></div>
+        <div class="basic"><h3>Visual Git <span class="pro">Pro</span></h3><p>Diff, stage, commit, branch, push and pull without leaving the app. Plain Git always works too.</p></div>
+        <div class="basic"><h3>Code generation</h3><p>Turn any request into C# HttpClient, JavaScript fetch, Python, PowerShell or cURL.</p></div>
+        <div class="basic"><h3>History</h3><p>Every response kept for 90 days. Click one to load the request back and send it again.</p></div>
+        <div class="basic"><h3>Export back out</h3><p>Collections export to Postman v2.1 any time, so you are never locked in.</p></div>
+        <div class="basic"><h3>Keyboard first</h3><p>A command palette (Ctrl+K) for requests, commands and environments, and rebindable shortcuts.</p></div>
+      </div>
+    </section>
+
+    <!-- ============================== COMPARE ============================== -->
+    <section id="compare" class="section">
+      <div class="wrap section-head">
+        <p class="eyebrow">How ApiCourier compares</p>
+        <h2>Parity on the basics. A real difference where it matters.</h2>
+      </div>
+      <div class="wrap">
+        <div class="table-wrap">
+          <table class="compare">
+            <caption class="sr-only">Feature comparison between ApiCourier, Postman, Bruno and Insomnia</caption>
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col" class="us">ApiCourier</th>
+                <th scope="col">Postman</th>
+                <th scope="col">Bruno</th>
+                <th scope="col">Insomnia</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Rows mirror src/index.html's comparison table; keep the two in step. Its per-row source
+                   notes (checked 2026-09-26, chaos row re-checked 2026-11-29) live beside the rows there. -->
+              <tr class="key"><th scope="row">C# scripting, free on every tier</th><td class="us"><span class="yes">Yes</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+              <tr><th scope="row">Package imports in scripts</th><td class="us">NuGet</td><td>npm</td><td>npm</td><td>Built-in libraries</td></tr>
+              <tr class="key"><th scope="row">SQL queries and assertions in the same flow as HTTP</th><td class="us"><span class="yes">Yes</span></td><td>Partial</td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+              <tr class="key"><th scope="row">Local mock gateway that proxies everything you haven't mocked</th><td class="us"><span class="yes">Yes</span></td><td>Mocks, no proxy</td><td>Mocks (beta)</td><td>Mock servers</td></tr>
+              <tr><th scope="row">Chaos on your real backend: latency, faults, truncated bodies</th><td class="us"><span class="yes">Yes</span> <span class="pro">Pro</span></td><td>Mocks only</td><td>Mock delay only</td><td><span class="no">—</span></td></tr>
+              <tr><th scope="row">Collections as plain files in your Git repo</th><td class="us"><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td><td>Git Sync</td></tr>
+              <tr><th scope="row">Works without an account</th><td class="us"><span class="yes">Yes</span></td><td>Limited</td><td><span class="yes">Yes</span></td><td>Limited</td></tr>
+              <tr><th scope="row">GraphQL, WebSocket and gRPC</th><td class="us"><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td></tr>
+              <tr><th scope="row">CLI with JUnit output for CI</th><td class="us"><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td><td>CLI, no JUnit</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          Pro marks features in ApiCourier's paid tier. Based on each product's public documentation as of September 2026.
+          Spotted something out of date? <a href="/contact">Tell us</a> and we'll fix it.
         </p>
       </div>
+    </section>
 
-      <div id="index-pricing-cards" class="grid gap-6 md:grid-cols-2 lg:grid-cols-4"></div>
+    <!-- ============================== PRIVACY (band) ============================== -->
+    <section id="privacy" class="band">
+      <div class="wrap privacy-grid">
+        <div class="feature-copy">
+          <p class="eyebrow">Local-first, and honest about it</p>
+          <h2>Your API data stays on your machine.</h2>
+          <p>
+            There's no ApiCourier cloud for your work. Collections, environments and secrets are files on your
+            disk and in your repo. Here is exactly what does go over the network, and how to switch it off.
+          </p>
+          <a class="text-link" href="/privacy">Read the privacy policy <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="privacy-cards">
+          <div class="basic"><h3><span class="dot dot-ok" aria-hidden="true"></span>Never leaves your machine</h3><p>Collections, environments, requests and responses, URLs, headers, scripts, connection strings and secrets.</p></div>
+          <div class="basic"><h3><span class="dot dot-warn" aria-hidden="true"></span>On by default</h3><p>Crash, error and performance reports: error types, timings and OS version, with no device ID. While any reporting is on, a daily check-in with a random install ID and the app version.</p></div>
+          <div class="basic"><h3><span class="dot dot-info" aria-hidden="true"></span>Off unless you opt in</h3><p>Pseudonymous usage analytics: which features get used, and the status code and method of requests you send.</p></div>
+          <div class="basic"><h3><span class="dot" aria-hidden="true"></span>Turn it all off</h3><p>Settings → Privacy &amp; Diagnostics, or <code>APICOURIER_TELEMETRY_DISABLED=1</code> for the CLI (set for you in CI). License renewals, trial activation and GitHub update checks still happen.</p></div>
+        </div>
+      </div>
+    </section>
 
-      <div class="glass-strong rounded-xl p-6 border border-slate-700/50 text-center max-w-3xl mx-auto">
-        <div class="flex items-start gap-3 text-sm text-slate-300">
-          <svg class="h-5 w-5 text-emerald-400 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24"
-            stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          <div class="text-left">
-            <strong class="text-slate-100">Perpetual fallback after 12 months.</strong>
-            After 12 consecutive paid months, you keep a perpetual license to the versions covered by your fallback
-            cutoff date.
-            Renewals give you newer versions and updates.
+    <!-- ============================== PRICING ============================== -->
+    <section id="pricing" class="section">
+      <div class="wrap section-head">
+        <p class="eyebrow">Pricing</p>
+        <h2>Pricing that respects developers.</h2>
+        <p class="section-sub">A free client that's actually complete, and a $5 Pro tier for the power tools. No remote kill switches, no surprise bills.</p>
+      </div>
+      <div class="wrap plans" data-bake="home-pricing"></div>
+      <div class="wrap notes">
+        <div class="note"><h3>Keep what you paid for</h3><p>After 12 consecutive paid months (on payment for annual plans) you keep a perpetual license to the version covered by your fallback date, Pro features included. Renewing gets you newer versions.</p></div>
+        <div class="note"><h3>Try Pro for 30 days</h3><p>Start the trial from the app whenever you're ready. It's never started for you, and it drops back to Free on its own when it ends.</p></div>
+        <div class="note"><h3>Team is coming after 1.0</h3><p>Shared, team-wide features are being built now. <a href="/contact?topic=team">Tell us what your team needs</a>. Need Enterprise terms, a DPA or an SLA? <a href="/contact?topic=enterprise">Talk to us</a>.</p></div>
+      </div>
+    </section>
+
+    <!-- ============================== FAQ (two columns) ============================== -->
+    <section id="faq" class="section">
+      <div class="wrap faq-grid">
+        <div class="faq-head">
+          <p class="eyebrow">FAQ</p>
+          <h2>Frequently asked questions.</h2>
+          <p class="section-sub">Something not covered? <a class="text-link-inline" href="/contact">Ask us</a>, or read the <a class="text-link-inline" href="https://docs.apicourier.dev">docs</a>.</p>
+        </div>
+        <div class="faq" data-bake="home-faq"></div>
+      </div>
+    </section>
+
+    <!-- ============================== FINAL CTA (tinted panel) ============================== -->
+    <section class="section cta-final">
+      <div class="wrap-wide">
+        <div class="cta-panel">
+          <div>
+            <h2>Stop trusting the status code.</h2>
+            <p>Download ApiCourier free. Upgrade to Pro when you need the power tools.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/download">Download for free</a>
+            <a class="btn btn-ghost" href="#pricing">Compare plans</a>
           </div>
         </div>
       </div>
     </section>
-
-    <section id="faq" class="fade-in-section space-y-10">
-      <div class="text-center max-w-3xl mx-auto">
-        <h2 class="text-3xl font-bold text-slate-50 sm:text-4xl">Frequently asked questions</h2>
-        <p class="mt-4 text-base text-slate-300">
-          Quick answers to common questions about ApiCourier
-        </p>
-      </div>
-
-      <div id="index-faq-cards" class="grid gap-5 md:grid-cols-2 max-w-5xl mx-auto"></div>
-    </section>
-
-    <section id="waitlist" class="fade-in-section">
-      <site-waitlist></site-waitlist>
-    </section>
-
   </main>
 
-  <site-footer data-page="index" data-discord="https://discord.gg/apicourier"></site-footer>
+  <site-footer data-page="index"></site-footer>
 
-  <script src="js/components.js" type="module"></script>
-
-  <script src="js/index.js" type="module"></script>
-
-  <script src="https://emailoctopus.com/bundles/emailoctopuslist/js/1.6/form-embed.js"></script>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-
+  <script src="/js/components.js" type="module"></script>
+  <script src="/js/home.js" type="module"></script>
 </body>
-
 </html>

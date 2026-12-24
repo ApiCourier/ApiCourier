@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Page not found - ApiCourier</title>
+  <meta name="description" content="This page doesn't exist. Head back to ApiCourier, the API client that speaks C#." />
+
+  <!-- No canonical tag: keeps this out of generate-sitemap.js and out of search.
+       Cloudflare Pages serves this file with a 404 status for any unknown URL. -->
+  <meta name="robots" content="noindex" />
+
+  <link rel="icon" type="image/png" href="/images/apicourierlogo512.png" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/status.css" />
+</head>
+<body>
+
+  <site-header data-page="404"></site-header>
+
+  <main id="main" class="status-page">
+
+    <section class="page-head page-head-center">
+      <div class="wrap">
+        <p class="eyebrow">Error 404</p>
+        <h1>This page doesn't exist</h1>
+        <p class="lede">The link may be old, or the page may have moved.</p>
+        <p class="missing-path"><code><span class="code-status">404</span> GET <span id="missing-path">this page</span></code></p>
+      </div>
+    </section>
+
+    <div class="page-body">
+      <div class="wrap">
+        <div class="status-narrow">
+          <h2 class="sr-only">Where to next</h2>
+          <nav class="status-links" aria-label="Popular pages">
+            <a class="status-link" href="/">
+              <span class="status-link-title">Home <span aria-hidden="true">&rarr;</span></span>
+              <span class="status-link-desc">What ApiCourier is, features and pricing.</span>
+            </a>
+            <a class="status-link" href="/download">
+              <span class="status-link-title">Download <span aria-hidden="true">&rarr;</span></span>
+              <span class="status-link-desc">Windows, macOS and Linux. Free forever.</span>
+            </a>
+            <a class="status-link" href="/changelog">
+              <span class="status-link-title">Changelog <span aria-hidden="true">&rarr;</span></span>
+              <span class="status-link-desc">Every release, newest first.</span>
+            </a>
+            <a class="status-link" href="https://docs.apicourier.dev">
+              <span class="status-link-title">Docs <span aria-hidden="true">&rarr;</span></span>
+              <span class="status-link-desc">Guides, reference and troubleshooting.</span>
+            </a>
+          </nav>
+        </div>
+
+        <figure class="shot status-shot">
+          <img src="/images/app/gateway-corner.png" width="1060" height="560" loading="lazy"
+               alt="ApiCourier's Smart Gateway running on localhost, with mock, chaos, reject and record rules" />
+        </figure>
+      </div>
+    </div>
+
+  </main>
+
+  <site-footer data-page="404"></site-footer>
+
+  <script src="/js/components.js" type="module"></script>
+  <script type="module">
+    const node = document.getElementById('missing-path');
+    if (node) {
+      node.textContent = window.location.pathname;
+    }
+  </script>
+
+</body>
+</html>

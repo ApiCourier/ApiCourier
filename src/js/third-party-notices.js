@@ -1,4 +1,4 @@
-const LICENSE_DATA_PATH = 'files/third-party-licenses.json';
+const LICENSE_DATA_PATH = '/files/third-party-licenses.json';
 const PREVIEW_LIMIT = 220;
 
 const loadingEl = document.getElementById('license-loading');
@@ -95,7 +95,7 @@ function renderTable(rows) {
 
       return [
         `<tr data-search="${search}">`,
-        `<td><strong class="text-slate-100">${escapeHtml(row.package || '')}</strong></td>`,
+        `<td><strong>${escapeHtml(row.package || '')}</strong></td>`,
         `<td>${escapeHtml(row.version || '')}</td>`,
         `<td>${escapeHtml(row.origin || '')}</td>`,
         `<td>${renderLongTextCell(row.licenseExpression || '')}</td>`,
